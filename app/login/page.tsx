@@ -1,7 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "./actions";
+
+function NextField() {
+  return <input type="hidden" name="next" value={useSearchParams().get("next") ?? ""} />;
+}
 
 export default function LoginPage() {
   const [error, formAction, pending] = useActionState(signIn, null);
@@ -14,6 +19,9 @@ export default function LoginPage() {
         <p className="text-muted">Small daily wins that compound.</p>
       </div>
       <form action={formAction} className="flex flex-col gap-3">
+        <Suspense fallback={null}>
+          <NextField />
+        </Suspense>
         <input
           name="email"
           type="email"

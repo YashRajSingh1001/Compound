@@ -1,13 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
-  // No floating "N" badge in development (it ends up in screenshots).
   devIndicators: false,
-  // Lets a phone on the same Wi-Fi open the dev server by the laptop's IP.
   allowedDevOrigins: ["192.168.*.*"],
   partialPrefetching: true,
+  async rewrites() {
+    return [
+      { source: "/.well-known/oauth-protected-resource", destination: "/api/oauth/protected-resource" },
+      { source: "/.well-known/oauth-protected-resource/:path*", destination: "/api/oauth/protected-resource" },
+      { source: "/.well-known/oauth-authorization-server", destination: "/api/oauth/metadata" },
+      { source: "/.well-known/oauth-authorization-server/:path*", destination: "/api/oauth/metadata" },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

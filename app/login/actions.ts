@@ -10,7 +10,8 @@ export async function signIn(_prev: string | null, formData: FormData) {
     password: String(formData.get("password") ?? ""),
   });
   if (error) return error.message;
-  redirect("/");
+  const next = String(formData.get("next") ?? "");
+  redirect(next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/");
 }
 
 export async function signOut() {
