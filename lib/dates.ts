@@ -8,6 +8,8 @@ export const DAY_START_HOUR = 4;
 
 export const TZ_COOKIE = "tz";
 
+export const DEFAULT_TIMEZONE = "Asia/Kolkata";
+
 export function isValidTimeZone(tz: string | undefined): tz is string {
   if (!tz) return false;
   try {
@@ -29,6 +31,14 @@ export function todayIn(tz: string, now = new Date()): string {
     day: "2-digit",
   }).format(shifted);
 }
+
+export function userTimeZone(tz?: string): string {
+  if (isValidTimeZone(tz)) return tz;
+  const configured = process.env.COMPOUND_TIMEZONE;
+  return isValidTimeZone(configured) ? configured : DEFAULT_TIMEZONE;
+}
+
+export const todayIST = (now = new Date()) => todayIn(userTimeZone(), now);
 
 export function isISODate(s: unknown): s is string {
   return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);

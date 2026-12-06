@@ -9,7 +9,8 @@
     "lint": "eslint",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
-    "icons": "tsx scripts/make-icons.tsx"
+    "icons": "tsx scripts/make-icons.tsx",
+    "seed:v2": "node --env-file=.env.local --import tsx scripts/seed-v2.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",

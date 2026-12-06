@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { cookies } from "next/headers";
-import { TZ_COOKIE, addDays, isValidTimeZone, todayIn, weekStart } from "./dates";
+import { TZ_COOKIE, addDays, isValidTimeZone, todayIn, userTimeZone, weekStart } from "./dates";
 import { HISTORY_DAYS, buildDay, type DayInput, type DaySnapshot } from "./snapshot";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "./supabase/server";
@@ -13,7 +13,7 @@ export async function getToday(): Promise<string> {
   // Reading the clock must happen per request, never at build time.
   await connection();
   const tz = (await cookies()).get(TZ_COOKIE)?.value;
-  return todayIn(isValidTimeZone(tz) ? tz : "UTC");
+  return todayIn(userTimeZone(isValidTimeZone(tz) ? tz : undefined));
 }
 
 /**

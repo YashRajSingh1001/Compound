@@ -7,7 +7,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { loadDay } from "../data";
-import { addDays, formatDay, formatMinutes, isISODate, isValidTimeZone, todayIn } from "../dates";
+import { addDays, formatDay, formatMinutes, isISODate, todayIST } from "../dates";
 import { createAdminClient } from "../supabase/admin";
 import type { Target } from "../types";
 
@@ -25,8 +25,7 @@ type Ctx = { db: SupabaseClient; userId: string; today: string };
 function context(): Ctx {
   const userId = process.env.COMPOUND_USER_ID;
   if (!userId) throw new Error("COMPOUND_USER_ID is not set");
-  const tz = process.env.COMPOUND_TIMEZONE;
-  return { db: createAdminClient(), userId, today: todayIn(isValidTimeZone(tz) ? tz : "UTC") };
+  return { db: createAdminClient(), userId, today: todayIST() };
 }
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
@@ -99,7 +98,7 @@ export function registerTools(server: McpServer) {
     {
       title: "Log the day",
       description:
-        "Log what Yash did: study minutes (with tag e.g. genai or pytorch), workouts (tag gym, run or rest), reels, tech news, follower count, vocab or journal done. Minutes and counts add to what's already logged unless replace is true; done/not-done targets are set.",
+        "Legacy v1 logger for the old daily targets (Study block, Workout, Vocab, Journal, Reels, Tech news). For anything Yash did, use log_activity instead; use this only when he explicitly asks to tick an old v1 target.",
       inputSchema: z.object({
         date: dateArg,
         entries: z
@@ -291,7 +290,7 @@ export function registerTools(server: McpServer) {
     {
       title: "Get week summary",
       description:
-        "Where Yash stands: today's non-negotiables, each weekly target vs where he should be by tonight, milestones with pace needed, streak and open to-dos. Never includes journal text.",
+        "Legacy v1 view of the old daily non-negotiables and v1 weekly targets. For how Yash is doing, call get_dashboard_summary instead; use this only when he asks about the old v1 targets.",
       inputSchema: z.object({ date: dateArg }),
       annotations: { readOnlyHint: true },
     },
