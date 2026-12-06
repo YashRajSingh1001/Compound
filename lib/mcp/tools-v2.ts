@@ -3,6 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { addDays, formatDay, formatMinutes, isISODate, todayIST } from "../dates";
 import { createAdminClient } from "../supabase/admin";
+import { dashboardData } from "../v2/dashboard-data";
 import { check, checkinsBetween, dashboardSummary, entriesBetween, loopItems, type Ctx, type DashboardSummary, type Session, type WorkoutSet } from "../v2/load";
 import {
   AREAS,
@@ -303,6 +304,18 @@ export function registerV2Tools(server: McpServer) {
       const ctx = context();
       return text(summaryText(await dashboardSummary(ctx, args.date ?? ctx.today)));
     },
+  );
+
+  server.registerTool(
+    "get_dashboard_data",
+    {
+      title: "Get dashboard data (JSON)",
+      description:
+        "Machine-readable JSON for Yash's Compound dashboard page: summary, 18 weeks of daily activity, 12 weeks of totals, patterns, runs, followers and the last 14 days. For conversation use get_dashboard_summary instead.",
+      inputSchema: z.object({}),
+      annotations: { readOnlyHint: true },
+    },
+    async () => text(JSON.stringify(await dashboardData(context()))),
   );
 
   server.registerTool(
