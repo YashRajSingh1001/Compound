@@ -16,6 +16,7 @@ const civil = (date: string) => {
   const [year, month, day] = date.split("-").map(Number);
   return { date: { year, month, day }, time: { hours: 0, minutes: 0, seconds: 0, nanos: 0 } };
 };
+const localDate = (timestamp: string, offset?: string) => new Date(Date.parse(timestamp) + (offset ? parseFloat(offset) : 0) * 1000).toISOString().slice(0, 10);
 const num = (value: unknown): number | null => {
   const n = typeof value === "string" ? Number(value) : typeof value === "number" ? value : NaN;
   return Number.isFinite(n) ? n : null;
@@ -117,12 +118,32 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
     const points = await list(userId, "sleep", `sleep.interval.civil_end_time >= "${from}"`);
     const byDay = new Map<string, number>();
     for (const p of points) {
-      const sleep = p.sleep as { interval?: { civilEndTime?: { date?: CivilDate } }; summary?: { minutesAsleep?: string } } | undefined;
-      const end = sleep?.interval?.civilEndTime?.date;
-      const minutes = num(sleep?.summary?.minutesAsleep);
-      if (end && minutes !== null) byDay.set(iso(end), (byDay.get(iso(end)) ?? 0) + minutes);
+      const sleep = p.sleep as
+        | { interval?: { endTime?: string; endUtcOffset?: string }; summary?: { minutesAsleep?: string }; stages?: { type?: string; startTime?: string; endTime?: string }[] }
+        | undefined;
+      if (!sleep?.interval?.endTime) continue;
+      const day = localDate(sleep.interval.endTime, sleep.interval.endUtcOffset);
+      let minutes = num(sleep.summary?.minutesAsleep);
+      if (minutes === null && sleep.stages) {
+        minutes = sleep.stages
+          .filter((st) => st.type && st.type !== "AWAKE" && st.startTime && st.endTime)
+          .reduce((sum, st) => sum + (Date.parse(st.endTime!) - Date.parse(st.startTime!)) / 60000, 0);
+      }
+      if (minutes !== null) byDay.set(day, (byDay.get(day) ?? 0) + Math.round(minutes));
     }
     await saveDays(userId, [...byDay].filter(([d]) => d >= from).map(([date, sleep_min]) => ({ date, sleep_min })));
+  });
+
+  await attempt("latest weight", async () => {
+    const reply = await healthFetch<ListReply>(userId, "users/me/dataTypes/weight/dataPoints?pageSize=5");
+    const rows: DayRow[] = [];
+    for (const p of reply.dataPoints ?? []) {
+      const w = p.weight as { weightGrams?: number; sampleTime?: { civilTime?: { date?: CivilDate } } } | undefined;
+      const d = w?.sampleTime?.civilTime?.date;
+      const grams = num(w?.weightGrams);
+      if (d && grams !== null) rows.push({ date: iso(d), weight_kg: Math.round(grams) / 1000 });
+    }
+    await saveDays(userId, rows);
   });
 
   await attempt("exercise", async () => {
@@ -134,14 +155,15 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
             exerciseType?: string;
             displayName?: string;
             activeDuration?: string;
-            interval?: { startTime?: string; endTime?: string; civilStartTime?: { date?: CivilDate } };
+            interval?: { startTime?: string; startUtcOffset?: string; endTime?: string };
             metricsSummary?: { distanceMillimeters?: number; caloriesKcal?: number; averageHeartRateBeatsPerMinute?: string };
           }
         | undefined;
-      const start = e?.interval?.civilStartTime?.date;
-      if (!e || !start || !p.name) continue;
-      const seconds = e.activeDuration ? parseFloat(e.activeDuration) : e.interval?.startTime && e.interval.endTime ? (Date.parse(e.interval.endTime) - Date.parse(e.interval.startTime)) / 1000 : NaN;
+      if (!e?.interval?.startTime || !p.name) continue;
+      const day = localDate(e.interval.startTime, e.interval.startUtcOffset);
+      const seconds = e.activeDuration ? parseFloat(e.activeDuration) : e.interval.endTime ? (Date.parse(e.interval.endTime) - Date.parse(e.interval.startTime)) / 1000 : NaN;
       const type = e.exerciseType ?? "";
+      if (/WALK/i.test(type) && !(seconds >= 20 * 60)) continue;
       const sessionKind = kind(type);
       const distanceKm = e.metricsSummary?.distanceMillimeters ? e.metricsSummary.distanceMillimeters / 1_000_000 : null;
       const { data, error } = await db
@@ -149,7 +171,7 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
         .upsert(
           {
             user_id: userId,
-            date: iso(start),
+            date: day,
             kind: sessionKind,
             focus: e.displayName ?? type.toLowerCase().replace(/_/g, " "),
             status: "done",
@@ -159,7 +181,7 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
             distance_km: distanceKm,
             avg_hr: num(e.metricsSummary?.averageHeartRateBeatsPerMinute),
             calories: e.metricsSummary?.caloriesKcal ? Math.round(e.metricsSummary.caloriesKcal) : null,
-            finished_at: e.interval?.endTime ?? null,
+            finished_at: e.interval.endTime ?? null,
           },
           { onConflict: "user_id,source,external_id" },
         )
@@ -173,7 +195,7 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
           const minutes = Number.isFinite(seconds) ? Math.round(seconds / 60) : null;
           await db.from("log_entries").insert({
             user_id: userId,
-            date: iso(start),
+            date: day,
             area: "fitness",
             kind: "run",
             minutes,
