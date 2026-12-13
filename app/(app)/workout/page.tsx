@@ -27,8 +27,19 @@ async function Workout() {
   const waiting = waitingRes.error ? [] : ((waitingRes.data ?? []) as { id: string; date: string; kind: string; name: string | null; duration_min: number | null }[]);
   const gym = counted.filter((s) => s.kind !== "run");
   const runs = counted.filter((s) => s.kind === "run");
-  const ids = gym.slice(0, 6).map((s) => s.id);
+  const ids = gym.map((s) => s.id);
   const sets = ids.length ? (check(await ctx.db.from("workout_sets").select("*").eq("user_id", ctx.userId).in("session_id", ids).order("set_n")) as WorkoutSet[]) : [];
+  const dateOf = new Map(gym.map((g) => [g.id, g.date]));
+  const byExercise = new Map<string, Map<string, number>>();
+  for (const st of sets) {
+    const dt = dateOf.get(st.session_id);
+    const kg = Number(st.actual_weight_kg ?? 0);
+    if (!dt || !kg) continue;
+    const m = byExercise.get(st.exercise) ?? new Map<string, number>();
+    m.set(dt, Math.max(m.get(dt) ?? 0, kg));
+    byExercise.set(st.exercise, m);
+  }
+  const progress = [...byExercise].map(([name, m]) => ({ name, points: [...m].sort((a, b) => a[0].localeCompare(b[0])).map(([x, y]) => ({ x: shortDay(x), y })) }));
   const w = d.summary.weekly;
   const wkGym = w.find((x) => x.key === "gym");
   const wkRun = w.find((x) => x.key === "runs");
@@ -97,6 +108,29 @@ async function Workout() {
           </div>
         </Panel>
       </Cols>
+      <Panel title="Strength progress" aside={<Badge tone="neutral">heaviest set per session, kg</Badge>}>
+        {progress.length === 0 ? (
+          <Empty>Log sets with weights and each exercise gets a line here.</Empty>
+        ) : (
+          <div className="grid gap-5 lg:grid-cols-2">
+            {progress.map((e) => {
+              const first = e.points[0].y;
+              const last = e.points[e.points.length - 1].y;
+              return (
+                <div key={e.name}>
+                  <div className="mb-1 flex items-center justify-between text-sm">
+                    <span className="font-semibold">{e.name}</span>
+                    <span className="text-muted">
+                      {last} kg{e.points.length > 1 ? ` (${last - first >= 0 ? "+" : ""}${last - first})` : ""}
+                    </span>
+                  </div>
+                  {e.points.length > 1 ? <Line points={e.points} height={90} /> : <div className="text-xs text-muted">One session so far. A line appears after the next one.</div>}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Panel>
       <Panel title="Sessions per week">
         <Bars data={d.weeks.slice(-12).map((x) => ({ label: shortDay(x.week), value: x.gym + x.runs }))} />
       </Panel>

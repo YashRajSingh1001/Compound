@@ -6,7 +6,7 @@ import { NAV, NAV2 } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 const GROUPS = [
-  { title: null, items: [NAV.today, NAV2.insights, NAV2.summary] },
+  { title: null, items: [NAV.today, NAV2.insights, NAV2.summary, NAV2.review] },
   { title: "Track", items: [NAV2.workout, NAV2.nutrition, NAV2.money, NAV2.study, NAV2.instagram] },
   { title: "Notes", items: [NAV.journal, NAV.vocab, NAV.vision, NAV.ideas, NAV.watchlist, NAV.todo, NAV.checkIn, NAV2.usage] },
 ];
@@ -25,6 +25,7 @@ const UNDER_MORE = [
   NAV.todo.href,
   NAV.checkIn.href,
   NAV2.usage.href,
+  NAV2.review.href,
   "/export",
 ];
 

@@ -22,6 +22,7 @@ Last updated: 13 Dec 2026 (evening).
 - Chat can now edit and delete workouts, runs and log lines (`update_workout`, `delete_workout`, `update_log_entry`, `delete_log_entry`).
 - Watch workouts live in their own table (`watch_workouts`) and only become real workouts when Yash confirms them, with his own distance and time. Only watch workouts from 13 Dec 2026 on are imported.
 - Workout history cleaned on 13 Dec: only the 5 Dec run (5.04 km, 37:59) and the 11 Dec shoulders and legs session remain.
+- Weekly review, Usage and strength progress pages added. Nightly reminder improved.
 - Next.js upgraded 16.4.3 to 16.5.1 (clears 7 security advisories).
 
 **Claude artifact**
@@ -47,7 +48,22 @@ Last updated: 13 Dec 2026 (evening).
 - [ ] Instagram: reel-level numbers, if wanted.
 - [ ] Heavy-work schedule, after the usage data.
 
+### Ideas in the pipeline
+- [x] Slim down: removed `get_dashboard_data` (it was only for the artifact, about 35k tokens a call).
+- [x] Export page: includes the new tables.
+- [x] Workout page: strength progress chart per exercise.
+- [x] Nightly reminder: mentions waiting watch workouts and missing meals.
+- [x] Weekly review page (wins, misses, last week against the week before, next week).
+- [x] Speed: server moved to Mumbai (`bom1`), one fewer sign-in check per page, dashboard queries run in parallel.
+- [ ] Speed check after deploy: open `/api/health` and read `region` and `db_ms`. If `db_ms` is still above about 300, try a different region in `vercel.json` (the Supabase region decides).
+- [ ] Demo mode (`/demo`): rebuild it in the new sidebar layout with fake data, for the portfolio.
+- [ ] PWA icon to match the chosen name.
+- [ ] Journal import from the old Google Doc (needs the export file).
+- [ ] Food-photo logging in chat.
+- [ ] First-week check: confirm the 13 Dec+ watch workouts arrive in the waiting list and nothing leaks into counts.
+
 ### Decisions
+- Claude artifact: abandoned, not deleted. Nothing updates it. Delete it from claude.ai whenever wanted.
 - Groww API: not wanted. Investments come from screenshots or statements.
 - Heavy work scheduling: parked until token data exists.
 - Next.js security notice: it was the build warning that 16.4.3 had known vulnerabilities. Upgraded to 16.5.1; production audit is clean.

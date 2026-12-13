@@ -21,6 +21,7 @@ export async function GET() {
       ok: database.db === "ok",
       ...database,
       db_ms: Date.now() - started,
+      region: process.env.VERCEL_REGION ?? null,
       version,
       commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
       checked_at: new Date().toISOString(),

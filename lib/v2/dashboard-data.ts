@@ -3,15 +3,13 @@ import "server-only";
 import { addDays, weekStart } from "../dates";
 import { check, checkinsBetween, dashboardSummary, entriesBetween, type Ctx } from "./load";
 import { paceText } from "./summary";
-import { moneyData } from "./money";
-import { nutritionData } from "./nutrition";
 
 const HEAT_DAYS = 126;
 
 export async function dashboardData(ctx: Ctx) {
   const date = ctx.today;
   const from = addDays(weekStart(date), -(HEAT_DAYS - 7));
-  const [summary, entries, checkins, runs, sessions, followers, reviews] = await Promise.all([
+  const [summary, entries, checkins, runs, sessions, followers, reviews, healthRows, waiting] = await Promise.all([
     dashboardSummary(ctx, date),
     entriesBetween(ctx, from, date),
     checkinsBetween(ctx, from, date),
@@ -19,37 +17,9 @@ export async function dashboardData(ctx: Ctx) {
     ctx.db.from("workout_sessions").select("date, kind, focus, status").eq("user_id", ctx.userId).gte("date", from).lte("date", date),
     ctx.db.from("metric_snapshots").select("date, value").eq("user_id", ctx.userId).eq("metric", "followers.yashraj.decodes").order("date"),
     ctx.db.from("vocab_reviews").select("reviewed_on, correct").eq("user_id", ctx.userId).gte("reviewed_on", addDays(date, -83)),
+    ctx.db.from("health_daily").select("date, steps, distance_m, active_kcal, hr_avg, sleep_min, weight_kg").eq("user_id", ctx.userId).gte("date", addDays(date, -13)).lte("date", date).order("date"),
+    ctx.db.from("watch_workouts").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId).eq("state", "pending").gte("duration_min", 15),
   ]);
-
-  const healthRows = await ctx.db
-    .from("health_daily")
-    .select("date, steps, distance_m, active_kcal, hr_avg, sleep_min, weight_kg")
-    .eq("user_id", ctx.userId)
-    .gte("date", addDays(date, -13))
-    .lte("date", date)
-    .order("date");
-  const waiting = await ctx.db.from("watch_workouts").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId).eq("state", "pending").gte("duration_min", 15);
-
-  const nutrition = await nutritionData(ctx, 14).catch(() => null);
-  const moneyRaw = await moneyData(ctx, 30).catch(() => null);
-  const money = moneyRaw
-    ? (() => {
-        const managed = (id: string) => !!moneyRaw.accounts.find((a) => a.id === id)?.managed_by;
-        const out = moneyRaw.txs.filter((t) => t.direction === "out");
-        const by: Record<string, number> = {};
-        for (const t of out) by[moneyRaw.topOf(t.category_id)] = (by[moneyRaw.topOf(t.category_id)] ?? 0) + t.amount;
-        const own = moneyRaw.holdings.filter((h) => !managed(h.account_id));
-        return {
-          spent: Math.round(out.reduce((a, t) => a + t.amount, 0)),
-          earned: Math.round(moneyRaw.txs.filter((t) => t.direction === "in").reduce((a, t) => a + t.amount, 0)),
-          categories: Object.entries(by).sort((a, b) => b[1] - a[1]).map(([name, value]) => ({ name, value: Math.round(value) })),
-          invested: Math.round(own.reduce((a, h) => a + h.invested, 0)),
-          worth: Math.round(own.reduce((a, h) => a + h.current_value, 0)),
-          holdings: own.map((h) => ({ name: h.name, kind: h.kind, invested: Math.round(h.invested), value: Math.round(h.current_value) })),
-          recent: moneyRaw.txs.slice(0, 8).map((t) => ({ date: t.date, amount: Math.round(t.amount), direction: t.direction, label: t.merchant ?? moneyRaw.pathOf(t.category_id) })),
-        };
-      })()
-    : null;
 
   const days = [];
   for (let d = from; d <= date; d = addDays(d, 1)) {
@@ -113,8 +83,6 @@ export async function dashboardData(ctx: Ctx) {
     sessions: check(sessions),
     health: healthRows.error ? [] : (healthRows.data ?? []),
     pendingWorkouts: waiting.error ? 0 : (waiting.count ?? 0),
-    nutrition: nutrition ? { targets: nutrition.targets, series: nutrition.series, today: nutrition.food.filter((f) => f.date === date).map((f) => ({ meal: f.meal, name: f.name, kcal: Math.round(Number(f.kcal)), protein: Math.round(Number(f.protein_g)) })), weight: nutrition.scans.filter((x) => x.weight_kg != null).slice(0, 20).reverse().map((x) => ({ date: x.date, kg: Number(x.weight_kg) })) } : null,
-    money,
     followers: (check(followers) as { date: string; value: number }[]).map((f) => ({ date: f.date, value: Number(f.value) })),
     log,
   };

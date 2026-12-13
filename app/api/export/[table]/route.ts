@@ -17,6 +17,28 @@ export const EXPORT_TABLES = [
   "verdicts",
   "ideas",
   "vision_items",
+  "goals",
+  "courses",
+  "course_sections",
+  "weekly_targets",
+  "log_entries",
+  "day_checkins",
+  "workout_sessions",
+  "workout_sets",
+  "watch_workouts",
+  "health_daily",
+  "metric_snapshots",
+  "reading_items",
+  "backlog_items",
+  "food_entries",
+  "water_entries",
+  "body_scans",
+  "nutrition_targets",
+  "money_accounts",
+  "money_categories",
+  "money_transactions",
+  "money_holdings",
+  "money_budgets",
 ] as const;
 
 type Table = (typeof EXPORT_TABLES)[number];
@@ -44,7 +66,8 @@ export async function GET(_request: Request, { params }: RouteContext<"/api/expo
   if (!user) return new Response("Sign in first", { status: 401 });
 
   const fetchTable = async (name: Table) => {
-    const { data, error } = await supabase.from(name).select("*").order(ORDER_BY[name] ?? "created_at");
+    let { data, error } = await supabase.from(name).select("*").order(ORDER_BY[name] ?? "created_at");
+    if (error) ({ data, error } = await supabase.from(name).select("*"));
     if (error) throw new Error(`${name}: ${error.message}`);
     // user_id is the same on every row; leave it out.
     return ((data ?? []) as Record<string, unknown>[]).map((row) => {
