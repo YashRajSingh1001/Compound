@@ -1,3 +1,12 @@
 {
-  "crons": [{ "path": "/api/health", "schedule": "30 2 * * *" }]
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "30 2 * * *"
+    },
+    {
+      "path": "/api/google-health/sync",
+      "schedule": "30 16 * * *"
+    }
+  ]
 }
