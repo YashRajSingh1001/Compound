@@ -114,7 +114,7 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
   );
 
   await attempt("sleep", async () => {
-    const points = await list(userId, "sleep", `sleep.interval.civil_start_time >= "${addDays(from, -1)}"`);
+    const points = await list(userId, "sleep", `sleep.interval.civil_end_time >= "${from}"`);
     const byDay = new Map<string, number>();
     for (const p of points) {
       const sleep = p.sleep as { interval?: { civilEndTime?: { date?: CivilDate } }; summary?: { minutesAsleep?: string } } | undefined;
