@@ -129,7 +129,7 @@ export function DailyTile({
             <IconBubble icon={target.rules.icon} name={target.name} color={done ? "var(--good)" : color} size={40} />
           </ProgressRing>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-[17px] font-semibold">{target.name}</span>
+            <span className="break-words text-base font-semibold leading-tight">{target.name}</span>
             <span className={`text-sm ${extraRest ? "text-warn" : done ? "text-good" : "text-muted"}`}>{detail}</span>
           </span>
         </button>

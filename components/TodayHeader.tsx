@@ -262,10 +262,10 @@ export function CountdownHero({
           <h2 className="text-3xl leading-tight font-bold tracking-tight lg:text-5xl">{headline}</h2>
           <p className="text-sm opacity-90">
             {done === total && total > 0
-              ? "Every non-negotiable done. Green day."
-              : left.length
-                ? `${done} of ${total} done today. Left: ${new Intl.ListFormat("en-GB").format(left)}.`
-                : "Nothing set for today."}
+              ? "Everything done today. Nice."
+              : done === 0
+                ? "Fresh day. Start with one small thing."
+                : `${done} of ${total} done. Next up: ${left[0] ?? "rest"}.`}
           </p>
         </div>
         <ProgressRing value={done} max={total} size={88} stroke={8} color="var(--sun)" track="rgba(255,255,255,0.3)">

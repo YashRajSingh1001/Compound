@@ -44,7 +44,7 @@ export function TodayView({
         <div className="lg:col-span-12">
           <div className="mb-2 flex items-baseline justify-between">
             <span className="label">Your streaks</span>
-            <span className="text-xs text-muted">Longest daily run right now: {best}</span>
+            {best > 0 && <span className="text-xs text-muted">Longest daily run right now: {best}</span>}
           </div>
           <HabitTiles habits={v2.habits} />
         </div>
