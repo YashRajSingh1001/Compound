@@ -23,7 +23,7 @@ async function Usage() {
   ]);
   if (calls.error) {
     return (
-      <Page title="Usage" sub="What Loop costs in Claude tokens">
+      <Page image="data" title="Usage" sub="What Loop costs in Claude tokens">
         <Empty>Usage tracking is not set up yet. Run migration 0008_tool_calls.sql.</Empty>
       </Page>
     );
@@ -43,7 +43,7 @@ async function Usage() {
   const avgPct = noted.length ? noted.reduce((s, n) => s + n.value, 0) / noted.length : null;
 
   return (
-    <Page title="Usage" sub="What Loop costs in Claude tokens. Target: under 3% of the day">
+    <Page image="data" title="Usage" sub="What Loop costs in Claude tokens. Target: under 3% of the day">
       <Grid>
         <Stat label="Tool results, 14 days" value={`${num(total / 1000)}k`} sub="Approximate tokens" />
         <Stat label="Tool calls, 14 days" value={num(days.reduce((s, d) => s + d.calls, 0))} />

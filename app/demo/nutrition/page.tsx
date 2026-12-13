@@ -10,7 +10,7 @@ const MEALS = [
 
 export default function DemoNutrition() {
   return (
-    <Page title="Nutrition" sub="Sample data">
+    <Page image="food" title="Nutrition" sub="Sample data">
       <Grid>
         <Stat label="Calories today" value="1,270" badge="of 2,200" tone="accent" />
         <Stat label="Protein today" value="74 g" badge="of 130" tone="accent" />

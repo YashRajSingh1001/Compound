@@ -19,7 +19,7 @@ async function Nutrition() {
     d = await nutritionData(ctx, 14);
   } catch {
     return (
-      <Page title="Nutrition" sub="Meals, macros and water">
+      <Page image="food" title="Nutrition" sub="Meals, macros and water">
         <Empty>The nutrition tables are not set up yet. Run migration 0011_nutrition_money.sql in Supabase.</Empty>
       </Page>
     );
@@ -34,7 +34,7 @@ async function Nutrition() {
   const meals = ["breakfast", "lunch", "dinner", "snack"];
 
   return (
-    <Page title="Nutrition" sub="Say what you ate to Claude and it lands here">
+    <Page image="food" title="Nutrition" sub="Say what you ate to Claude and it lands here">
       <Grid>
         <Stat label="Calories today" value={num(today.kcal)} badge={`of ${num(t.kcal)}`} tone={today.kcal > t.kcal ? "warn" : "accent"} />
         <Stat label="Protein today" value={`${num(today.protein)} g`} badge={`of ${t.protein_g}`} tone={today.protein >= t.protein_g ? "good" : "accent"} />

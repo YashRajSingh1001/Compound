@@ -29,7 +29,7 @@ export function TodayHeader({ date, showToggle = true }: { date: string; showTog
       <div className="flex shrink-0 items-center gap-2.5">
         <Link
           href="/check-in"
-          className="pop-btn flex h-11 items-center rounded-full bg-pop px-4 text-sm font-extrabold whitespace-nowrap text-white sm:px-5"
+          className="pop-btn flex h-11 items-center rounded-full bg-pop px-4 text-sm font-bold whitespace-nowrap text-white sm:px-5"
         >
           <span className="hidden sm:inline">Evening&nbsp;</span>
           <span className="sm:hidden">Check-in</span>
@@ -208,6 +208,73 @@ export function Heatmap({
           <span className="font-semibold text-foreground">{missed}</span> missed
         </span>
       </div>
+    </section>
+  );
+}
+
+export function WeekStrip({ week, today, linkable = false }: { week: { date: string; level: number }[]; today: string; linkable?: boolean }) {
+  return (
+    <div className="grid grid-cols-7 gap-1.5 sm:gap-2" aria-label="This week">
+      {week.map((day, i) => {
+        const isToday = day.date === today;
+        const future = day.date > today;
+        const inner = (
+          <>
+            <span className={`text-[11px] font-bold tracking-wider ${isToday ? "opacity-80" : "text-muted"}`}>{LETTERS[i]}</span>
+            <span className="text-lg font-bold">{Number(day.date.slice(8))}</span>
+            <span className={`size-1.5 rounded-full ${isToday ? "bg-sun" : future ? "bg-transparent" : day.level === 2 ? "bg-good" : day.level === 1 ? "bg-warn" : "bg-line"}`} />
+          </>
+        );
+        const cls = `flex flex-col items-center gap-0.5 rounded-2xl py-2.5 ${isToday ? "bg-accent text-on-accent" : "border border-line bg-card"} ${future ? "opacity-60" : ""}`;
+        return linkable && !future ? (
+          <Link key={day.date} href={checkInHref(day.date, today)} className={cls}>
+            {inner}
+          </Link>
+        ) : (
+          <div key={day.date} className={cls}>
+            {inner}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function CountdownHero({
+  headline,
+  sub,
+  done,
+  total,
+  left,
+}: {
+  headline: string;
+  sub: string;
+  done: number;
+  total: number;
+  left: string[];
+}) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <section className="photo flex min-h-[260px] flex-col justify-end gap-4 p-6 lg:min-h-[300px] lg:p-8" style={{ backgroundImage: "url(/img/sunrise.jpg)" }}>
+      <div className="flex items-end justify-between gap-5">
+        <div className="flex min-w-0 flex-col gap-2">
+          <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">{sub}</span>
+          <h2 className="text-3xl leading-tight font-bold tracking-tight lg:text-5xl">{headline}</h2>
+          <p className="text-sm opacity-90">
+            {done === total && total > 0
+              ? "Every non-negotiable done. Green day."
+              : left.length
+                ? `${done} of ${total} done today. Left: ${new Intl.ListFormat("en-GB").format(left)}.`
+                : "Nothing set for today."}
+          </p>
+        </div>
+        <ProgressRing value={done} max={total} size={88} stroke={8} color="var(--sun)" track="rgba(255,255,255,0.3)">
+          <span className="text-xl font-bold">{pct}%</span>
+        </ProgressRing>
+      </div>
+      <Link href="/check-in" className="pop-btn self-start rounded-full bg-pop px-6 py-3 text-sm font-bold text-white">
+        Log your day
+      </Link>
     </section>
   );
 }

@@ -12,7 +12,7 @@ const CATS: [string, number][] = [
 
 export default function DemoMoney() {
   return (
-    <Page title="Money" sub="Sample data">
+    <Page image="money" title="Money" sub="Sample data">
       <Grid>
         <Stat label="Spent, 30 days" value="₹34,600" />
         <Stat label="Earned, 30 days" value="₹95,000" />

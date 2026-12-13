@@ -48,6 +48,11 @@ Last updated: 13 Dec 2026 (evening).
 - [ ] Instagram: reel-level numbers, if wanted.
 - [ ] Heavy-work schedule, after the usage data.
 
+### Streaks (new)
+- [x] One streak per habit instead of one green day: Study, Vocab, Journal, Check-in (daily) and Gym 3 a week, Runs 2 a week (weekly). Today and Insights read live data.
+- [x] Today page moved off the old v1 data onto live data.
+- [ ] Show the planned gym split (Tue chest and back, Thu legs, Sun shoulders and arms) on the Today page.
+
 ### Ideas in the pipeline
 - [x] Slim down: removed `get_dashboard_data` (it was only for the artifact, about 35k tokens a call).
 - [x] Export page: includes the new tables.

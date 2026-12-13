@@ -24,7 +24,7 @@ async function Instagram() {
   const gained = first && last ? last.value - first.value : 0;
 
   return (
-    <Page title="Instagram" sub="@yashraj.decodes">
+    <Page image="calm" title="Instagram" sub="@yashraj.decodes">
       <Grid>
         <Stat label="Followers" value={num(s.followers?.value)} sub={s.followers ? `As of ${shortDay(s.followers.date)}` : "Tell Claude your count"} />
         <Stat label="Goal" value={goal ? num(Number(goal.target)) : "—"} badge={goal?.daysLeft != null ? `${goal.daysLeft} days` : undefined} tone="accent" />

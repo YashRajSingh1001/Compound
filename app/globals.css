@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFF4D9;
+  --background: #F8F4EA;
   --foreground: #1B1530;
   --card: #FFFFFF;
   --muted: #5B5470;
-  --line: #EADFC3;
-  --chip: #FBEBC4;
+  --line: #E7E0CF;
+  --chip: #F1EBDA;
   --accent: #6A3DFF;
   --accent-soft: #E7DEFF;
   --on-accent: #FFFFFF;
@@ -98,8 +98,8 @@
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
-  --font-serif: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Century Gothic", CenturyGothic, var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Century Gothic", CenturyGothic, var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, Consolas, "SF Mono", Menlo, monospace;
 }
 
@@ -145,68 +145,61 @@ body {
   }
 }
 
-[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button):not(a) {
-  border-width: 2px;
-  border-color: var(--ink);
-  box-shadow: 4px 4px 0 var(--shadow-ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button) {
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 12px 28px -18px color-mix(in srgb, var(--ink) 28%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button):not(a):hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 var(--shadow-ink);
-}
-
-a[class*="bg-card"][class*="border-line"][class*="rounded-"] {
-  border-width: 2px;
-  border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-a[class*="bg-card"][class*="border-line"][class*="rounded-"]:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow-ink);
+[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 18px 34px -18px color-mix(in srgb, var(--ink) 36%, transparent);
 }
 
 h1 {
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .pop-btn {
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .pop-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow-ink);
+  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 
 .pop-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--shadow-ink);
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-6deg); }
-  75% { transform: rotate(6deg); }
-}
-
-.wiggle:hover {
-  animation: wiggle 0.4s ease;
+  transform: scale(0.97);
 }
 
 .sticker {
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--shadow-ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 12px 28px -18px color-mix(in srgb, var(--ink) 28%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sticker:hover {
-  transform: translate(-1px, -1px) rotate(-0.4deg);
-  box-shadow: 6px 6px 0 var(--shadow-ink);
+  transform: translateY(-2px);
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 16, 42, 0.15) 0%, rgba(20, 16, 42, 0.75) 100%);
+}
+
+.photo > * {
+  position: relative;
 }

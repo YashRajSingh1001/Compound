@@ -47,7 +47,7 @@ async function Workout() {
   const monthKm = runs.filter((r) => r.date >= addDays(ctx.today, -30)).reduce((s, r) => s + Number(r.distance_km ?? 0), 0);
 
   return (
-    <Page title="Workout" sub="Gym, runs and what the watch recorded">
+    <Page image="gym3" title="Workout" sub="Gym, runs and what the watch recorded">
       {waiting.length > 0 && (
         <Note tone="accent" title={`${waiting.length} watch workout${waiting.length === 1 ? "" : "s"} waiting for your yes or no`}>
           They count only after you confirm each one in the Claude chat. Latest: {waiting.slice(0, 3).map((x) => `${shortDay(x.date)} (${x.kind}, ${hm(x.duration_min)})`).join(", ")}.

@@ -1,6 +1,20 @@
 import type { ReactNode } from "react";
 
-export function Page({ title, sub, aside, children }: { title: string; sub?: string; aside?: ReactNode; children: ReactNode }) {
+export function Page({ title, sub, aside, image, children }: { title: string; sub?: string; aside?: ReactNode; image?: string; children: ReactNode }) {
+  if (image) {
+    return (
+      <>
+        <header className="photo flex min-h-[150px] items-end justify-between gap-4 p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: `url(/img/${image}.jpg)` }}>
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight lg:text-4xl">{title}</h1>
+            {sub && <p className="mt-1 text-sm opacity-90">{sub}</p>}
+          </div>
+          {aside}
+        </header>
+        {children}
+      </>
+    );
+  }
   return (
     <>
       <header className="flex items-start justify-between gap-4">
@@ -17,10 +31,10 @@ export function Page({ title, sub, aside, children }: { title: string; sub?: str
 
 export function Panel({ title, aside, children, className = "" }: { title?: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[22px] border border-line bg-card p-5 ${className}`}>
+    <section className={`rounded-[20px] border border-line bg-card p-5 ${className}`}>
       {title && (
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <h2 className="text-base font-extrabold">{title}</h2>
+          <h2 className="text-base font-bold">{title}</h2>
           {aside}
         </div>
       )}
@@ -46,15 +60,15 @@ const CARD_TONE: Record<Tone, string> = {
 };
 
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={`inline-flex items-center rounded-full border-2 border-ink/80 px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap ${TONE[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${TONE[tone]}`}>{children}</span>;
 }
 
 export function Stat({ label, value, badge, tone, sub }: { label: string; value: ReactNode; badge?: string; tone?: Tone; sub?: string }) {
   return (
-    <div className={`sticker rounded-[20px] p-4 ${CARD_TONE[tone ?? "neutral"]}`}>
-      <div className="text-xs font-extrabold tracking-wide text-muted uppercase">{label}</div>
+    <div className={`sticker rounded-[18px] p-4 ${CARD_TONE[tone ?? "neutral"]}`}>
+      <div className="text-[11px] font-bold tracking-[0.1em] text-muted uppercase">{label}</div>
       <div className="mt-1.5 flex items-end justify-between gap-2">
-        <div className="text-[34px] leading-none font-extrabold tracking-tight">{value}</div>
+        <div className="text-[30px] leading-none font-bold tracking-tight">{value}</div>
         {badge && <Badge tone={tone}>{badge}</Badge>}
       </div>
       {sub && <div className="mt-2 text-xs text-muted">{sub}</div>}
@@ -65,8 +79,8 @@ export function Stat({ label, value, badge, tone, sub }: { label: string; value:
 export function Note({ tone, title, children }: { tone: "warn" | "good" | "accent"; title: string; children: ReactNode }) {
   const bg = tone === "warn" ? "bg-warn-soft" : tone === "good" ? "bg-good-soft" : "bg-accent-soft";
   return (
-    <div className={`sticker rounded-[20px] p-4 text-sm leading-relaxed ${bg}`}>
-      <div className="font-extrabold">{title}</div>
+    <div className={`sticker rounded-[18px] p-4 text-sm leading-relaxed ${bg}`}>
+      <div className="font-bold">{title}</div>
       <div className="text-foreground/85">{children}</div>
     </div>
   );
@@ -76,7 +90,7 @@ export function Meter({ value, max, tone = "accent" }: { value: number; max: num
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   const color = tone === "good" ? "bg-good" : tone === "warn" ? "bg-sun" : tone === "bad" ? "bg-pop" : "bg-accent";
   return (
-    <div className="h-3.5 w-full overflow-hidden rounded-full border-2 border-ink/70 bg-chip" role="meter" aria-valuenow={value} aria-valuemax={max}>
+    <div className="h-2.5 w-full overflow-hidden rounded-full bg-chip" role="meter" aria-valuenow={value} aria-valuemax={max}>
       <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.max(pct, value > 0 ? 3 : 0)}%` }} />
     </div>
   );
@@ -140,7 +154,7 @@ export function Heat({ days }: { days: { date: string; level: number; title: str
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl border-2 border-dashed border-ink/30 px-4 py-6 text-center text-sm font-semibold text-muted">{children}</div>;
+  return <div className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-muted">{children}</div>;
 }
 
 export function Grid({ cols = 4, children }: { cols?: 2 | 3 | 4; children: ReactNode }) {

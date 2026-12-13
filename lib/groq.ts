@@ -2,11 +2,34 @@ import "server-only";
 
 // Groq's chat endpoint speaks the OpenAI format, so a plain fetch is enough.
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-export const GROQ_MODEL = process.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
+const CLAUDE_URL = "https://api.anthropic.com/v1/messages";
+const CLAUDE_MODEL = process.env.CLAUDE_MODEL ?? "claude-haiku-5-5";
+export const GROQ_MODEL = process.env.ANTHROPIC_API_KEY ? CLAUDE_MODEL : (process.env.GROQ_MODEL ?? "openai/gpt-oss-120b");
 
 type ChatOptions = { maxTokens?: number; temperature?: number; json?: boolean };
 
-async function complete(system: string, user: string, { maxTokens = 800, temperature = 0.4, json = false }: ChatOptions) {
+async function completeClaude(system: string, user: string, { maxTokens = 800, temperature = 0.4 }: ChatOptions) {
+  const response = await fetch(CLAUDE_URL, {
+    method: "POST",
+    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY ?? "", "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
+    body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: maxTokens, temperature, system, messages: [{ role: "user", content: user }] }),
+  });
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 300);
+    throw new Error(response.status === 429 ? "Claude rate limit hit, try again in a minute." : `Claude error ${response.status}: ${detail}`);
+  }
+  const data = await response.json();
+  const text: string | undefined = data.content?.find((b: { type: string }) => b.type === "text")?.text;
+  if (!text?.trim()) throw new Error("Claude returned an empty answer");
+  return text.trim();
+}
+
+async function complete(system: string, user: string, options: ChatOptions) {
+  if (process.env.ANTHROPIC_API_KEY) return completeClaude(system, user, options);
+  return completeGroq(system, user, options);
+}
+
+async function completeGroq(system: string, user: string, { maxTokens = 800, temperature = 0.4, json = false }: ChatOptions) {
   const key = process.env.GROQ_API_KEY;
   if (!key) throw new Error("GROQ_API_KEY is not set");
 

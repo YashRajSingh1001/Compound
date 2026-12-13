@@ -39,7 +39,7 @@ async function Review() {
   const best = d.days.filter((x) => x.date >= lastKey && x.date < thisWeek).sort((a, b) => b.study - a.study)[0];
 
   return (
-    <Page title="Weekly review" sub={`Last week: ${shortDay(lastKey)} to ${shortDay(addDays(thisWeek, -1))}`}>
+    <Page image="trail" title="Weekly review" sub={`Last week: ${shortDay(lastKey)} to ${shortDay(addDays(thisWeek, -1))}`}>
       {rows.length === 0 ? (
         <Empty>Not enough history for a weekly review yet.</Empty>
       ) : (

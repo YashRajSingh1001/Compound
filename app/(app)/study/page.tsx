@@ -21,7 +21,7 @@ async function Study() {
   const last14 = d.days.slice(-14);
 
   return (
-    <Page title="Study" sub="Courses, hours and deadlines">
+    <Page image="study" title="Study" sub="Courses, hours and deadlines">
       <Grid>
         <Stat label="This week" value={hm(study?.actual ?? 0)} badge={study?.status} tone={study?.status === "behind" ? "bad" : "good"} sub={`Target ${hm(study?.target ?? 0)}`} />
         <Stat label="Studied today" value={hm(study?.today?.actual ?? 0)} sub={study?.today ? `Need ${hm(study.today.need)} today` : undefined} />

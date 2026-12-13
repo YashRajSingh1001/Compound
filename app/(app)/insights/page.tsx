@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { Badge, Bars, Cols, Empty, Grid, Heat, Line, Meter, Note, Page, Panel, Stat, dayName, hm, num, shortDay } from "@/components/k";
 import { Skeleton } from "@/components/k/Skeleton";
+import { HabitTiles } from "@/components/HabitTiles";
 import { dashboardData } from "@/lib/v2/dashboard-data";
+import { todayV2 } from "@/lib/v2/streaks";
 import { webCtx } from "@/lib/v2/web";
 
 export default function InsightsPage() {
@@ -16,7 +18,7 @@ const tone = (s: string) => (s === "behind" ? "bad" : s === "ahead" ? "good" : "
 
 async function Insights() {
   const ctx = await webCtx();
-  const d = await dashboardData(ctx);
+  const [d, habits] = await Promise.all([dashboardData(ctx), todayV2(ctx)]);
   const s = d.summary;
   const soon = s.goals.filter((g) => g.daysLeft !== null && g.daysLeft >= 0 && g.daysLeft <= 14).sort((a, b) => (a.daysLeft ?? 0) - (b.daysLeft ?? 0))[0];
   const health = d.health as { date: string; steps: number | null; sleep_min: number | null; hr_avg: number | null; weight_kg: number | null }[];
@@ -34,7 +36,7 @@ async function Insights() {
   const bestStudy = d.patterns;
 
   return (
-    <Page title="Insights" sub={`${dayName(s.date)} · what the numbers say`}>
+    <Page image="sunrise" title="Insights" sub={`${dayName(s.date)} · what the numbers say`}>
       <div className="grid gap-3 lg:grid-cols-3">
         {soon && (
           <Note tone="warn" title="Needs attention">
@@ -52,6 +54,10 @@ async function Insights() {
           </Note>
         )}
       </div>
+
+      <Panel title="Streaks">
+        <HabitTiles habits={habits.habits} />
+      </Panel>
 
       <Grid>
         <Stat label="Check-in streak" value={`${s.streak.current} d`} badge={`Best ${s.streak.best}`} tone={s.streak.checkedInToday ? "good" : "warn"} sub={s.streak.checkedInToday ? "Checked in today" : "Not checked in today"} />

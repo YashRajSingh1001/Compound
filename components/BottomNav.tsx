@@ -56,7 +56,7 @@ export function SideRail() {
                 key={link.href}
                 href={link.href}
                 className={`flex items-center gap-3 rounded-[11px] px-3 py-2 text-sm transition ${
-                  active ? "border-2 border-ink bg-sun font-extrabold text-[#1B1530] shadow-[2px_2px_0_var(--shadow-ink)]" : "border-2 border-transparent font-semibold text-muted hover:bg-chip hover:text-foreground"
+                  active ? "bg-accent-soft font-bold text-accent" : "font-medium text-muted hover:bg-chip hover:text-foreground"
                 }`}
               >
                 <NavIcon d={link.icon} className="size-[18px]" />

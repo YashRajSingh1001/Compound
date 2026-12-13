@@ -55,7 +55,7 @@ async function Summary() {
   );
 
   return (
-    <Page title="Summary" sub="Everything you said you would do, in one place">
+    <Page image="desk" title="Summary" sub="Everything you said you would do, in one place">
       <Cols ratio="3fr 1.2fr">
         <div className="grid gap-3 lg:grid-cols-3 lg:items-start">
           {col("To do", todo, "warn")}

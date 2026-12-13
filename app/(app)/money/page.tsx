@@ -20,7 +20,7 @@ async function Money() {
     d = await moneyData(ctx, 90);
   } catch {
     return (
-      <Page title="Money" sub="Spending, income and investments">
+      <Page image="money" title="Money" sub="Spending, income and investments">
         <Empty>The money tables are not set up yet. Run migration 0011_nutrition_money.sql in Supabase.</Empty>
       </Page>
     );
@@ -84,7 +84,7 @@ async function Money() {
   };
 
   return (
-    <Page title="Money" sub="Tell Claude what you spent, or send a statement or screenshot">
+    <Page image="money" title="Money" sub="Tell Claude what you spent, or send a statement or screenshot">
       <Grid>
         <Stat label="Spent, 30 days" value={inr(spent)} />
         <Stat label="Earned, 30 days" value={inr(earned)} />

@@ -4,7 +4,7 @@ export const metadata = { title: "Loop · demo workout" };
 
 export default function DemoWorkout() {
   return (
-    <Page title="Workout" sub="Sample data">
+    <Page image="gym3" title="Workout" sub="Sample data">
       <Grid>
         <Stat label="Gym this week" value="3/4" badge="on pace" tone="good" />
         <Stat label="Runs this week" value="1/2" badge="on pace" tone="good" />

@@ -12,7 +12,7 @@ const WEEKLY = [
 export default function DemoInsights() {
   const heat = Array.from({ length: 126 }, (_, i) => ({ date: String(i), level: (i * 7 + (i % 5)) % 5, title: "Sample day" }));
   return (
-    <Page title="Insights" sub="Sample data">
+    <Page image="sunrise" title="Insights" sub="Sample data">
       <div className="grid gap-3 lg:grid-cols-3">
         <Note tone="warn" title="Needs attention">
           Sample certification exam is 12 days away. Decide how to use the time you have.

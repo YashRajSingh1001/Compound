@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { TodayView } from "@/components/TodayView";
 import { getToday, loadDay } from "@/lib/data";
+import { todayV2 } from "@/lib/v2/streaks";
+import { webCtx } from "@/lib/v2/web";
 import { visionOfTheDay } from "@/lib/vision";
 import { loadVision } from "@/lib/vision-data";
 
@@ -28,8 +30,9 @@ function TodaySkeleton() {
 
 async function Today() {
   const today = await getToday();
-  const [day, vision] = await Promise.all([loadDay(today), todaysVision(today)]);
-  return <TodayView day={day} vision={vision} />;
+  const ctx = await webCtx();
+  const [day, vision, v2] = await Promise.all([loadDay(today), todaysVision(today), todayV2(ctx)]);
+  return <TodayView day={day} v2={v2} vision={vision} />;
 }
 
 async function todaysVision(today: string) {
