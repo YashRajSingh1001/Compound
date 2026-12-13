@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const OPEN_PATHS = ["/demo", "/oauth"];
+const OPEN_PATHS = ["/demo", "/oauth", "/privacy", "/about"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
