@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { NavIcon } from "@/components/BottomNav";
-import { NAV } from "@/lib/nav";
+import { NAV, NAV2 } from "@/lib/nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { signOut } from "@/app/login/actions";
 
 const ITEMS = [
+  { ...NAV2.nutrition, sub: "Meals, macros and water" },
+  { ...NAV2.money, sub: "Spending, income and investments" },
+  { ...NAV2.study, sub: "Courses, study time and targets" },
+  { ...NAV2.instagram, sub: "Followers, posts and reels" },
+  { ...NAV.journal, sub: "One entry a day" },
+  { ...NAV.vocab, sub: "Today's words and recall test" },
   { ...NAV.vision, sub: "Your goals in pictures" },
   { ...NAV.ideas, sub: "Every idea, and why it came up" },
-  { ...NAV.vocab, sub: "Today's words and recall test" },
   { ...NAV.watchlist, sub: "Things to watch, read or hear" },
-  { ...NAV.checkIn, sub: "The 2-minute evening flow" },
+  { ...NAV.todo, sub: "Open to-dos and the finished log" },
+  { ...NAV.checkIn, sub: "Log or fix any day" },
   { href: "/export", label: "Export data", icon: "M12 4v11M7 10l5 5 5-5M5 20h14", sub: "Download everything as JSON or CSV" },
 ];
 
@@ -21,7 +27,7 @@ export default function MorePage() {
         <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight">More</h1>
         <ThemeToggle />
       </header>
-      <nav className="flex flex-col overflow-hidden rounded-3xl border border-line bg-card">
+      <nav className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-card">
         {ITEMS.map((item) => (
           <Link key={item.href} href={item.href} className="flex items-center gap-4 border-b border-line px-5 py-4 last:border-b-0">
             <span className="flex size-10 items-center justify-center rounded-2xl bg-accent-soft text-accent">

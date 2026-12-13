@@ -23,4 +23,14 @@ export const NAV = {
   more: { href: "/more", label: "More", icon: "M5 12h.01M12 12h.01M19 12h.01" },
 };
 
+export const NAV2 = {
+  insights: { href: "/insights", label: "Insights", icon: "M4 19h16M7 15l3-4 3 3 4-6" },
+  summary: { href: "/summary", label: "Summary", icon: "M4 5h6v14H4zM14 5h6v8h-6z" },
+  workout: { href: "/workout", label: "Workout", icon: "M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12" },
+  nutrition: { href: "/nutrition", label: "Nutrition", icon: "M12 4c1.5 2 5 3 5 8a5 5 0 01-10 0c0-5 3.5-6 5-8zM12 4V2" },
+  money: { href: "/money", label: "Money", icon: "M3 7h18v10H3zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6.5 12h.01M17.5 12h.01" },
+  study: { href: "/study", label: "Study", icon: "M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5" },
+  instagram: { href: "/instagram", label: "Instagram", icon: "M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM17 7.5h.01" },
+};
+
 export const checkInHref = (date: string, today: string) => (date === today ? "/check-in" : `/check-in?date=${date}`);

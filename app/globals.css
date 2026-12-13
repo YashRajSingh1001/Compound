@@ -1,68 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbfaf7;
-  --foreground: #17150f;
-  --card: #ffffff;
-  --muted: #66625a;
-  --line: #e6e3dc;
-  --chip: #f3f1ec;
-  --accent: #7443df;
-  --accent-soft: #f0ebff;
-  --on-accent: #ffffff;
-  --label: #0f766e;
-  --label-soft: #e6f4f2;
-  --good: #2f8a4c;
-  --good-soft: #e1f1e4;
-  --warn: #b7791f;
-  --warn-soft: #fbefd9;
-  --bad: #c2412d;
-  --bad-soft: #f8e3de;
+  --background: #E5EAF5;
+  --foreground: #0D0E10;
+  --card: #FFFFFF;
+  --muted: #59595E;
+  --line: #D3DBEC;
+  --chip: #EDF1FA;
+  --accent: #2A4ECE;
+  --accent-soft: #E1E8FB;
+  --on-accent: #FFFFFF;
+  --label: #59595E;
+  --good: #2F7D4E;
+  --good-soft: #E1F1E7;
+  --warn: #9A6200;
+  --warn-soft: #FBEED2;
+  --bad: #C42B3A;
+  --bad-soft: #FBE3E6;
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --background: #121110;
-  --foreground: #efece5;
-  --card: #1b1a17;
-  --muted: #a39f95;
-  --line: #2c2a26;
-  --chip: #171614;
-  --accent: #bb9cff;
-  --accent-soft: #241c3d;
-  --on-accent: #17150f;
-  --label: #3cc2b3;
-  --label-soft: #10302c;
-  --good: #6fcf8b;
-  --good-soft: #15251a;
-  --warn: #f0b85a;
-  --warn-soft: #2b2111;
-  --bad: #ef7f6b;
-  --bad-soft: #2c1611;
-  color-scheme: dark;
+@media (min-width: 1024px) {
+:root {
+  --background: #F6F9FA;
+  --foreground: #131811;
+  --card: #FFFFFF;
+  --muted: #5E6B8F;
+  --line: #E3EAED;
+  --chip: #EEF2F5;
+  --accent: #2F5FD0;
+  --accent-soft: #E4EEFB;
+  --on-accent: #FFFFFF;
+  --label: #5E6B8F;
+  --good: #17692F;
+  --good-soft: #E3F3E8;
+  --warn: #8A5A00;
+  --warn-soft: #FFF3DC;
+  --bad: #9B1C1C;
+  --bad-soft: #FDE8E8;
+  color-scheme: light;
+}
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #121110;
-    --foreground: #efece5;
-    --card: #1b1a17;
-    --muted: #a39f95;
-    --line: #2c2a26;
-    --chip: #171614;
-    --accent: #bb9cff;
-    --accent-soft: #241c3d;
-    --on-accent: #17150f;
-    --label: #3cc2b3;
-    --label-soft: #10302c;
-    --good: #6fcf8b;
-    --good-soft: #15251a;
-    --warn: #f0b85a;
-    --warn-soft: #2b2111;
-    --bad: #ef7f6b;
-    --bad-soft: #2c1611;
-    color-scheme: dark;
-  }
+:root:not([data-theme="light"]) {
+  --background: #0D0E10;
+  --foreground: #F2F3F6;
+  --card: #16181E;
+  --muted: #A8B0BD;
+  --line: #272B36;
+  --chip: #20232C;
+  --accent: #8FA5FF;
+  --accent-soft: #1B2347;
+  --on-accent: #0D0E10;
+  --label: #A8B0BD;
+  --good: #6FCF8B;
+  --good-soft: #15251A;
+  --warn: #F0B85A;
+  --warn-soft: #2B2111;
+  --bad: #FF7D88;
+  --bad-soft: #2C1618;
+  color-scheme: dark;
+}
+}
+
+@media (prefers-color-scheme: dark) and (min-width: 1024px) {
+:root:not([data-theme="light"]) {
+  --background: #111312;
+  --foreground: #EDEFEA;
+  --card: #1A1D1B;
+  --muted: #9FB0BC;
+  --line: #2A2F2C;
+  --chip: #212522;
+  --accent: #7EA2FF;
+  --accent-soft: #1C2745;
+  --on-accent: #0D0E10;
+  --label: #9FB0BC;
+  --good: #6FCF8B;
+  --good-soft: #15251A;
+  --warn: #F0B85A;
+  --warn-soft: #2B2111;
+  --bad: #FF7D88;
+  --bad-soft: #2C1618;
+  color-scheme: dark;
+}
+}
+
+:root[data-theme="dark"] {
+  --background: #0D0E10;
+  --foreground: #F2F3F6;
+  --card: #16181E;
+  --muted: #A8B0BD;
+  --line: #272B36;
+  --chip: #20232C;
+  --accent: #8FA5FF;
+  --accent-soft: #1B2347;
+  --on-accent: #0D0E10;
+  --label: #A8B0BD;
+  --good: #6FCF8B;
+  --good-soft: #15251A;
+  --warn: #F0B85A;
+  --warn-soft: #2B2111;
+  --bad: #FF7D88;
+  --bad-soft: #2C1618;
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+:root[data-theme="dark"] {
+  --background: #111312;
+  --foreground: #EDEFEA;
+  --card: #1A1D1B;
+  --muted: #9FB0BC;
+  --line: #2A2F2C;
+  --chip: #212522;
+  --accent: #7EA2FF;
+  --accent-soft: #1C2745;
+  --on-accent: #0D0E10;
+  --label: #9FB0BC;
+  --good: #6FCF8B;
+  --good-soft: #15251A;
+  --warn: #F0B85A;
+  --warn-soft: #2B2111;
+  --bad: #FF7D88;
+  --bad-soft: #2C1618;
+  color-scheme: dark;
+}
 }
 
 @theme inline {
@@ -76,15 +139,14 @@
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-label: var(--label);
-  --color-label-soft: var(--label-soft);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  --font-sans: "Century Gothic", CenturyGothic, var(--font-jost), "Segoe UI", sans-serif;
-  --font-serif: "Century Gothic", CenturyGothic, var(--font-jost), "Segoe UI", sans-serif;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, Consolas, "SF Mono", Menlo, monospace;
 }
 
@@ -104,7 +166,7 @@ body {
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--label);
 }
