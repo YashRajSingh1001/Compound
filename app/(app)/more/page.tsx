@@ -16,6 +16,7 @@ const ITEMS = [
   { ...NAV.watchlist, sub: "Things to watch, read or hear" },
   { ...NAV.todo, sub: "Open to-dos and the finished log" },
   { ...NAV.checkIn, sub: "Log or fix any day" },
+  { ...NAV2.usage, sub: "What Compound costs in Claude tokens" },
   { href: "/export", label: "Export data", icon: "M12 4v11M7 10l5 5 5-5M5 20h14", sub: "Download everything as JSON or CSV" },
 ];
 
@@ -24,7 +25,7 @@ export default function MorePage() {
   return (
     <>
       <header className="flex items-end justify-between">
-        <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight">More</h1>
+        <h1 className="font-bold text-3xl tracking-tight">More</h1>
         <ThemeToggle />
       </header>
       <nav className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-card">

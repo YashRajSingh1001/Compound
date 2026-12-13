@@ -1,7 +1,7 @@
 # Compound progress
 
 The one file for what is done and what is left. Update it whenever something changes.
-Last updated: 13 Dec 2026.
+Last updated: 13 Dec 2026 (evening).
 
 ## Done
 
@@ -17,37 +17,35 @@ Last updated: 13 Dec 2026.
 
 **Website (new design: A/B on phone, C/D on laptop, light and dark)**
 - Pages: Today, Insights, Summary, Workout, Study, Instagram, Nutrition, Money, Journal, Vocab, Vision, Ideas, Watchlist, To-do.
-- Claude can now log meals, water, weight, spending, income and investment holdings.
+- Claude can now log meals, water, weight, spending, income, budgets and investment holdings.
+- Older pages restyled to the same system. Usage page shows what Compound costs in tokens.
+- Next.js upgraded 16.4.3 to 16.5.1 (clears 7 security advisories).
 
 **Claude artifact**
-- Dashboard with Insights and Summary tabs, live from Compound.
+- Dashboard with seven tabs: Insights, Summary, Workout, Study, Nutrition, Money, Instagram. Live from Compound.
 
 ## Left to do
 
 ### Needs Yash
-- [ ] Re-paste the updated text from `docs/claude-project-instructions.md` into the Claude Project (adds Nutrition and Money).
-- [ ] Answer the watch-workout questions in chat (about 12 waiting), so they count or don't.
-- [ ] Pick a name and logo (shortlist: Daybook, Cadence, Orbit, Northstar, Tally).
-- [ ] Tell Claude his active hours, so heavy work can be scheduled when he is least active.
-- [ ] Decide whether to run `next upgrade --agent=security` (Next.js nag).
-- [ ] Groww API: check the cost and whether mutual funds are included at groww.in/trade-api. Until then, send Groww screenshots or statements to Claude.
-- [ ] Ask Pratyush if anything else from his Pulse repo is worth reusing (body-scan fields, food photos).
-- [ ] Look at the site on the phone and in light mode, and send screenshots of anything off.
+- [ ] Push the latest code, run `supabase/migrations/0012_budgets_goal.sql`, redeploy. (Nutrition and Money show in the artifact only after the push.)
+- [ ] Re-paste the updated text from `docs/claude-project-instructions.md` into the Claude Project.
+- [ ] Answer the watch-workout questions in chat (about 12 waiting).
+- [ ] Pick a name from the list below.
+- [ ] Look at the site on the phone and in light mode; send screenshots of anything off.
+- [ ] After about 2 weeks of data, open the Usage page and decide when heavy work should run.
 
 ### Needs Claude (build)
-- [ ] Restyle the older pages fully to the new design: Today, Journal, Vocab, Vision, Ideas, Watchlist, To-do, Check-in.
-- [ ] Phone layout check: Insights, Summary and the new pages in the A/B style.
-- [ ] Light mode check on every page.
-- [ ] Artifact: pages for Workout, Nutrition, Money, Study and Instagram (it only has Insights and Summary).
-- [ ] Artifact: show the new Nutrition and Money data once there is some.
-- [ ] Gym page: nicer wording when a session has no planned reps ("0 of 0 sets").
-- [ ] Money: monthly budget per category, a month-by-month view, and a statement and screenshot import checklist.
-- [ ] Nutrition: weekly summary, weight goal, and food-photo logging in chat.
-- [ ] Groww API integration, if the cost and fund coverage are acceptable (ask before any paid service).
-- [ ] Instagram: show reel-level numbers, if Yash wants them logged.
-- [ ] Token report on the site (Compound's share of daily Claude use against the 3% target, after about 2 weeks of data).
-- [ ] Rename and add the logo everywhere (site, manifest, icons, artifact) once chosen.
-- [ ] README for recruiters with screenshots (portfolio use).
+- [ ] Phone and light-mode visual pass on every page, once screenshots arrive.
+- [ ] Rename and add the logo everywhere once the name is chosen.
+- [ ] Screenshots for the README.
+- [ ] Nutrition: food-photo logging in chat.
+- [ ] Instagram: reel-level numbers, if wanted.
+- [ ] Heavy-work schedule, after the usage data.
+
+### Decisions
+- Groww API: not wanted. Investments come from screenshots or statements.
+- Heavy work scheduling: parked until token data exists.
+- Next.js security notice: it was the build warning that 16.4.3 had known vulnerabilities. Upgraded to 16.5.1; production audit is clean.
 
 ### Known limits
 - Strava is dropped (its API now needs a paid subscription).
@@ -60,3 +58,45 @@ Last updated: 13 Dec 2026.
 - Journal text never goes to an AI model.
 - Migrations only add or alter safely; Yash runs them in the Supabase SQL Editor.
 - Ask before adding anything paid.
+
+## Name ideas
+
+Plain and short
+1. Accrue (value that builds up over time)
+2. Cairn (a stack of stones marking progress)
+3. Kiln (where raw effort gets hardened)
+4. Loom (weaving the days together)
+5. Keel (steadies the boat)
+6. Helm (you steer)
+7. Trellis (structure that growth climbs)
+8. Grove (many things growing together)
+9. Mosaic (small pieces, one picture)
+10. Ember (small, steady heat)
+11. Kindle (start and keep the fire)
+12. Ripple (small action, bigger effect)
+13. Strata (layers of days)
+14. Lattice (everything connected)
+15. Tessera (one tile in the mosaic)
+16. Orrery (a model of your solar system)
+17. Meridian (your high point of the day)
+18. Fathom (to understand deeply)
+19. Atlas (a map of your life)
+20. Tally (counting what counts)
+
+From Sanskrit and Hindi
+21. Sadhana (daily disciplined practice)
+22. Abhyas (practice, repetition)
+23. Sankalp (a resolve you keep)
+24. Pragati (progress)
+25. Dhruva (the pole star, the fixed point)
+26. Vriddhi (growth, increase)
+27. Dinacharya (daily routine)
+28. Tapas (discipline that burns)
+
+Descriptive
+29. Daily Ledger
+30. Life Ledger
+31. Self Ledger
+32. One Chat (everything runs through one conversation)
+
+Top picks: Accrue, Cairn and Sadhana. Compound itself still works if none of these land.

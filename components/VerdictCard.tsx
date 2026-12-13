@@ -17,18 +17,18 @@ export function VerdictCard({ date, verdict }: { date: string; verdict: Verdict 
   }
 
   return (
-    <div className="relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-line bg-card p-5">
+    <div className="relative flex flex-col gap-4 overflow-hidden rounded-[20px] border border-line bg-card p-5">
       <div
         className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-accent opacity-10 blur-3xl"
         aria-hidden
       />
       <span className="label">Tonight&rsquo;s verdict</span>
       {verdict ? (
-        <p className={`font-serif font-semibold text-[22px] leading-snug transition-opacity ${pending ? "opacity-40" : ""}`}>
+        <p className={`font-bold text-[22px] leading-snug transition-opacity ${pending ? "opacity-40" : ""}`}>
           {verdict.text}
         </p>
       ) : (
-        <p className="font-serif font-semibold text-[22px] leading-snug text-muted">
+        <p className="font-bold text-[22px] leading-snug text-muted">
           Log your day, then get an honest read on how it went.
         </p>
       )}

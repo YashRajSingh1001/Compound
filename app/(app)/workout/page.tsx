@@ -63,7 +63,7 @@ async function Workout() {
                       <div className="text-sm font-semibold">{s.focus ?? s.kind}</div>
                       <span className="text-xs text-muted">{dayName(s.date)}</span>
                     </div>
-                    {mine.length > 0 ? (
+                    {planned > 0 ? (
                       <>
                         <Meter value={hit} max={Math.max(planned, 1)} tone="good" />
                         <div className="mt-1 text-xs text-muted">
@@ -71,7 +71,9 @@ async function Workout() {
                         </div>
                       </>
                     ) : (
-                      <div className="text-xs text-muted">{s.duration_min ? `${s.duration_min} min` : "Logged without sets"}</div>
+                      <div className="text-xs text-muted">
+                        {mine.length > 0 ? `${mine.length} sets logged` : s.duration_min ? `${s.duration_min} min` : "Logged without sets"}
+                      </div>
                     )}
                   </div>
                 );

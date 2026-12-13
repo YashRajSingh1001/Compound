@@ -98,6 +98,34 @@ async function Nutrition() {
           </Panel>
         </div>
       </Cols>
+      <Panel title="This week against targets">
+        {logged.length === 0 ? (
+          <Empty>Log a few days to see weekly averages.</Empty>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-3">
+            {[
+              ["Calories a day", avgK, t.kcal, "kcal"],
+              ["Protein a day", avgP, t.protein_g, "g"],
+              ["Water a day", logged.reduce((s, x) => s + x.water, 0) / logged.length / 1000, t.water_ml / 1000, "L"],
+            ].map(([n, v, max, u]) => (
+              <div key={String(n)}>
+                <div className="mb-1 flex justify-between text-sm">
+                  <span className="font-semibold">{n}</span>
+                  <span className="text-muted">
+                    {Number(v).toFixed(u === "L" ? 1 : 0)} of {Number(max).toFixed(u === "L" ? 1 : 0)} {u}
+                  </span>
+                </div>
+                <Meter value={Number(v)} max={Number(max)} tone={Number(v) >= Number(max) * 0.9 ? "good" : "accent"} />
+              </div>
+            ))}
+          </div>
+        )}
+        {t.weight_goal_kg && weights.length > 0 && (
+          <div className="mt-4 border-t border-line pt-3 text-sm">
+            Weight goal {t.weight_goal_kg} kg · now {weights[weights.length - 1].weight_kg} kg · {Math.abs(Number(weights[weights.length - 1].weight_kg) - t.weight_goal_kg).toFixed(1)} kg {Number(weights[weights.length - 1].weight_kg) > t.weight_goal_kg ? "to lose" : "to gain"}
+          </div>
+        )}
+      </Panel>
       <Cols>
         <Panel title="Water, 14 days">
           <Bars data={d.series.map((s) => ({ label: String(Number(s.date.slice(8))), value: Math.round(s.water / 100) / 10 }))} unit=" L" />

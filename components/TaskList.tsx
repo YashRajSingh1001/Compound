@@ -72,7 +72,7 @@ export function TaskList({
 
   return (
     <div className="flex flex-col gap-2">
-      <ul className={`flex flex-col ${flat ? "-mx-1" : "overflow-hidden rounded-3xl border border-line bg-card"}`}>
+      <ul className={`flex flex-col ${flat ? "-mx-1" : "overflow-hidden rounded-[20px] border border-line bg-card"}`}>
         {items.length === 0 && (
           <li className="px-4 py-5 text-center text-sm text-muted">Nothing open. Enjoy the space, or add one below.</li>
         )}

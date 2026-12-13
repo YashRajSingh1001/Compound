@@ -17,7 +17,7 @@ export function MilestoneQuick({ progress, date, color }: { progress: MilestoneP
   const stale = mode === "latest" && (!progress.latestDate || daysBetween(progress.latestDate, date) >= 7);
 
   return (
-    <div className={`flex flex-col gap-3 rounded-3xl border border-line bg-card p-4 ${pending ? "opacity-70" : ""}`}>
+    <div className={`flex flex-col gap-3 rounded-[20px] border border-line bg-card p-4 ${pending ? "opacity-70" : ""}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-3 font-semibold">
           <IconBubble icon={target.rules.icon} name={target.name} color={color} size={36} />

@@ -131,4 +131,21 @@ export function registerMoneyTools(server: McpServer) {
       );
     },
   );
+
+  server.registerTool(
+    "set_budget",
+    {
+      title: "Set a monthly budget",
+      description: "Set a monthly spending budget for a top-level category, such as Eating out. Same category updates it. Use amount 0 to remove it.",
+      inputSchema: z.object({ category: z.string(), monthly_amount: z.number().min(0) }),
+    },
+    async (a: { category: string; monthly_amount: number }) => {
+      const db = createAdminClient();
+      const res = a.monthly_amount === 0
+        ? await db.from("money_budgets").delete().eq("user_id", uid()).ilike("category", a.category)
+        : await db.from("money_budgets").upsert({ user_id: uid(), category: a.category, monthly_amount: a.monthly_amount, updated_at: new Date().toISOString() }, { onConflict: "user_id,category" });
+      if (res.error) return text(res.error.message, true);
+      return text(a.monthly_amount === 0 ? `Budget for ${a.category} removed.` : `Budget for ${a.category}: ${inr(a.monthly_amount)} a month.`);
+    },
+  );
 }

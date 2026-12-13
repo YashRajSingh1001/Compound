@@ -8,7 +8,7 @@ export const metadata = { title: "Compound · demo progress" };
 
 export default function DemoProgressPage() {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-chip" />}>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-[20px] bg-chip" />}>
       <DemoProgress />
     </Suspense>
   );

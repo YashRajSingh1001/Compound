@@ -10,11 +10,11 @@ import { todoStats } from "@/lib/todo";
 // Groq calls (verdict, vocab words, quick add) can take 10–20 s; the default limit may be shorter.
 export const maxDuration = 60;
 
-const card = "rounded-3xl border border-line bg-card p-5";
+const card = "rounded-[20px] border border-line bg-card p-5";
 
 export default function TodoPage({ searchParams }: PageProps<"/todo">) {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-chip" aria-label="Loading to-dos" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-[20px] bg-chip" aria-label="Loading to-dos" />}>
       <Todo searchParams={searchParams} />
     </Suspense>
   );
@@ -36,7 +36,7 @@ async function Todo({ searchParams }: { searchParams: PageProps<"/todo">["search
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-1">
           <span className="label">Commitments · {formatDay(date)}</span>
-          <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight lg:text-6xl">To-do</h1>
+          <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">To-do</h1>
         </div>
         <div className="w-full lg:max-w-xl">
           <QuickAdd date={date} areas={areas} />
@@ -130,7 +130,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub: string
   return (
     <div className={`${card} flex min-w-0 flex-col gap-1`}>
       <span className="label">{label}</span>
-      <span className="font-serif font-semibold text-4xl leading-none">{value}</span>
+      <span className="font-bold text-4xl leading-none">{value}</span>
       <span className="truncate text-xs text-muted">{sub}</span>
     </div>
   );

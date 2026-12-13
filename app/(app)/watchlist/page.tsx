@@ -5,14 +5,14 @@ import { WatchAdd, WatchRow } from "@/components/Watchlist";
 import { createClient } from "@/lib/supabase/server";
 import { MOOD_LABEL, WATCH_MOODS, type WatchItem, type WatchMood } from "@/lib/watchlist";
 
-const card = "rounded-3xl border border-line bg-card p-5";
+const card = "rounded-[20px] border border-line bg-card p-5";
 const TIMES = [15, 30, 60, 120];
 
 const formatTime = (m: number) => (m < 60 ? `${m} min` : `${m / 60} h`);
 
 export default function WatchlistPage({ searchParams }: PageProps<"/watchlist">) {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-chip" aria-label="Loading watchlist" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-[20px] bg-chip" aria-label="Loading watchlist" />}>
       <Watchlist searchParams={searchParams} />
     </Suspense>
   );
@@ -59,7 +59,7 @@ async function Watchlist({ searchParams }: { searchParams: PageProps<"/watchlist
           <span className="label">
             {open.length} to watch, read or hear · {inbox.length} in the inbox
           </span>
-          <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight lg:text-6xl">Watchlist</h1>
+          <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Watchlist</h1>
         </div>
         <div className="w-full lg:max-w-xl">
           <WatchAdd />
@@ -67,7 +67,7 @@ async function Watchlist({ searchParams }: { searchParams: PageProps<"/watchlist
       </header>
 
       <section className={`${card} flex flex-col gap-4`}>
-        <p className="font-serif font-semibold text-2xl">
+        <p className="font-bold text-2xl">
           I have <span className="text-accent">{minutes ? formatTime(minutes) : "some time"}</span> and want something{" "}
           <span className="text-accent">{mood ? MOOD_LABEL[mood].toLowerCase() : "good"}</span>.
         </p>

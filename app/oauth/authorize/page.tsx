@@ -18,7 +18,7 @@ function Problem({ message }: { message: string }) {
   return (
     <div className="flex flex-col gap-3">
       <span className="label">Connect</span>
-      <h1 className="font-serif font-semibold text-4xl tracking-tight">Can&rsquo;t connect</h1>
+      <h1 className="font-bold text-4xl tracking-tight">Can&rsquo;t connect</h1>
       <p className="text-muted">{message}</p>
     </div>
   );
@@ -44,7 +44,7 @@ async function Consent({ searchParams }: { searchParams: PageProps<"/oauth/autho
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
         <span className="label">Connect</span>
-        <h1 className="font-serif font-semibold text-4xl leading-tight tracking-tight">Let {check.client.name} use Compound?</h1>
+        <h1 className="font-bold text-4xl leading-tight tracking-tight">Let {check.client.name} use Compound?</h1>
       </div>
       <p>
         It will be able to read your targets, days and progress, and log days, tasks, journal entries, ideas and watchlist items

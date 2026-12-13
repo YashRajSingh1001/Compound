@@ -32,7 +32,7 @@ export function SuggestionsCard({ suggestions }: { suggestions: TargetSuggestion
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5">
+    <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5">
       <div className="flex flex-col gap-1">
         <span className="label">Targets, adjusted to reality</span>
         <p className="text-sm text-muted">Based on your last two full weeks. Nothing changes unless you accept.</p>

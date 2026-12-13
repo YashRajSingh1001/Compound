@@ -10,7 +10,7 @@ import { PaceBadge, ProgressRing } from "./ui";
 
 const LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 
-const card = "rounded-3xl border border-line bg-card p-5";
+const card = "rounded-[20px] border border-line bg-card p-5";
 
 function longDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
@@ -24,7 +24,7 @@ export function TodayHeader({ date, showToggle = true }: { date: string; showTog
     <header className="flex items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="label truncate">{longDate(date)}</span>
-        <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight lg:text-6xl">Today</h1>
+        <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Today</h1>
       </div>
       <div className="flex shrink-0 items-center gap-2.5">
         <Link
@@ -52,7 +52,7 @@ export function HeroCard({ done, total, left, quote }: { done: number; total: nu
     <section className={`${card} flex items-center gap-5 lg:gap-6 lg:px-6`}>
       <ProgressRing value={done} max={total} size={124} stroke={10} color={all ? "var(--good)" : "var(--accent)"}>
         <span className="flex flex-col items-center leading-none">
-          <span className="font-serif font-semibold text-4xl">{pct}%</span>
+          <span className="font-bold text-4xl">{pct}%</span>
           <span className="label mt-1 !text-[10px]">done</span>
         </span>
       </ProgressRing>
@@ -64,7 +64,7 @@ export function HeroCard({ done, total, left, quote }: { done: number; total: nu
               ? `0 of ${total} non-negotiables · nothing ticked yet`
               : `${done} of ${total} non-negotiables · ${new Intl.ListFormat("en-GB").format(left)} left`}
         </span>
-        <p className="font-serif font-medium text-xl leading-snug lg:text-2xl">
+        <p className="font-bold font-medium text-xl leading-snug lg:text-2xl">
           <span className="text-accent">&ldquo;</span>
           {quote}
         </p>
@@ -95,7 +95,7 @@ export function StreakCard({
         <svg viewBox="0 0 24 24" className="size-7 self-center text-warn" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
           <path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 0-3 0-5 1-8Z" />
         </svg>
-        <span className="font-serif font-semibold text-6xl leading-[0.9]">{streak}</span>
+        <span className="font-bold text-6xl leading-[0.9]">{streak}</span>
         <span className="text-muted">green {streak === 1 ? "day" : "days"}</span>
       </div>
       <span className="text-sm text-muted">
@@ -147,7 +147,7 @@ export function PaceCard({ main, parts }: { main: WeeklyProgress; parts: WeeklyP
         <PaceBadge status={main.status} />
       </div>
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-serif font-semibold text-5xl leading-none">{formatMinutes(main.actual)}</span>
+        <span className="font-bold text-5xl leading-none">{formatMinutes(main.actual)}</span>
         <span className="text-muted">of {formatMinutes(main.goal)}</span>
       </div>
       <div className="relative h-2.5 rounded-full bg-chip">

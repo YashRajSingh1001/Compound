@@ -14,7 +14,7 @@ import { VerdictCard } from "./VerdictCard";
 import { VisionBanner } from "./VisionBanner";
 import { WeekRow } from "./WeekRow";
 
-const card = "rounded-3xl border border-line bg-card p-5";
+const card = "rounded-[20px] border border-line bg-card p-5";
 
 export function TodayView({
   day,
@@ -104,7 +104,7 @@ export function TodayView({
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-sm font-semibold">{m.target.name}</span>
-                      <span className="font-serif font-semibold text-xl leading-none">{pct}%</span>
+                      <span className="font-bold text-xl leading-none">{pct}%</span>
                     </div>
                     <ProgressBar value={m.done} max={m.total} color={color(m.target.area_id)} />
                     <span className="text-xs text-muted">

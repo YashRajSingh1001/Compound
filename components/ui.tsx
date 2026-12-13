@@ -3,7 +3,7 @@
 import type { PaceStatus } from "@/lib/progress";
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-3xl border border-line bg-card p-4 ${className}`}>{children}</div>;
+  return <div className={`rounded-[20px] border border-line bg-card p-4 ${className}`}>{children}</div>;
 }
 
 export function SectionTitle({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {

@@ -30,7 +30,7 @@ export function WeeklyQuickLog({ progress, date, color }: { progress: WeeklyProg
   }
 
   return (
-    <div className={`flex flex-col gap-3 rounded-3xl border border-line bg-card p-3 pr-4 ${pending ? "opacity-80" : ""}`}>
+    <div className={`flex flex-col gap-3 rounded-[20px] border border-line bg-card p-3 pr-4 ${pending ? "opacity-80" : ""}`}>
       <div className="flex items-center gap-3">
         <IconBubble icon={target.rules.icon} name={target.name} color={color} />
         <div className="flex min-w-0 flex-1 flex-col">

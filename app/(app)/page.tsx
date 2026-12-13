@@ -17,11 +17,11 @@ export default function TodayPage() {
 function TodaySkeleton() {
   return (
     <div className="grid animate-pulse grid-cols-1 gap-4 lg:grid-cols-12" aria-label="Loading your day">
-      <div className="h-20 rounded-3xl bg-chip lg:col-span-12" />
-      <div className="h-48 rounded-3xl bg-chip lg:col-span-5" />
-      <div className="h-48 rounded-3xl bg-chip lg:col-span-3" />
-      <div className="h-48 rounded-3xl bg-chip lg:col-span-4" />
-      <div className="h-24 rounded-3xl bg-chip lg:col-span-12" />
+      <div className="h-20 rounded-[20px] bg-chip lg:col-span-12" />
+      <div className="h-48 rounded-[20px] bg-chip lg:col-span-5" />
+      <div className="h-48 rounded-[20px] bg-chip lg:col-span-3" />
+      <div className="h-48 rounded-[20px] bg-chip lg:col-span-4" />
+      <div className="h-24 rounded-[20px] bg-chip lg:col-span-12" />
     </div>
   );
 }

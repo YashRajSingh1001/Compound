@@ -5,7 +5,7 @@ import { loadVision } from "@/lib/vision-data";
 
 export default function VisionPage() {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-chip" aria-label="Loading vision board" />}>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-[20px] bg-chip" aria-label="Loading vision board" />}>
       <Vision />
     </Suspense>
   );
@@ -22,8 +22,8 @@ async function Vision() {
         <span className="label">
           {open} {open === 1 ? "goal" : "goals"} in sight · {items.length - open} achieved
         </span>
-        <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight lg:text-6xl">Vision</h1>
-        <p className="font-serif font-semibold text-xl text-muted">See it every day. Then go do the work.</p>
+        <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Vision</h1>
+        <p className="font-bold text-xl text-muted">See it every day. Then go do the work.</p>
       </header>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (

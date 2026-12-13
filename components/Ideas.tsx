@@ -60,7 +60,7 @@ export function IdeaCard({ idea, color }: { idea: Idea; color?: string }) {
   const [pending, startTransition] = useTransition();
   const tint = color ?? "var(--accent)";
   return (
-    <article className={`flex flex-col gap-3 rounded-3xl border border-line bg-card p-5 ${pending ? "opacity-60" : ""}`}>
+    <article className={`flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5 ${pending ? "opacity-60" : ""}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1.5">
           {idea.category && (
@@ -71,7 +71,7 @@ export function IdeaCard({ idea, color }: { idea: Idea; color?: string }) {
               {idea.category}
             </span>
           )}
-          <h3 className={`font-serif font-semibold text-2xl leading-tight ${idea.status === "done" ? "text-muted line-through" : ""}`}>{idea.title}</h3>
+          <h3 className={`font-bold text-2xl leading-tight ${idea.status === "done" ? "text-muted line-through" : ""}`}>{idea.title}</h3>
         </div>
         <button
           type="button"

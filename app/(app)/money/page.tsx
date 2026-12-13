@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { Badge, Bars, Cols, Empty, Grid, Meter, Page, Panel, Stat, dayName } from "@/components/k";
 import { Skeleton } from "@/components/k/Skeleton";
-import { inr, moneyData } from "@/lib/v2/money";
+import { inr, moneyBudgets, moneyData } from "@/lib/v2/money";
 import { addDays } from "@/lib/dates";
 import { webCtx } from "@/lib/v2/web";
 
@@ -25,6 +25,8 @@ async function Money() {
       </Page>
     );
   }
+  const budgets = await moneyBudgets(ctx);
+  const monthStart = ctx.today.slice(0, 7) + "-01";
   const since = addDays(ctx.today, -29);
   const month = d.txs.filter((t) => t.date >= since);
   const spent = month.filter((t) => t.direction === "out").reduce((s, t) => s + t.amount, 0);
@@ -48,6 +50,14 @@ async function Money() {
     bySub.set(top, m);
   }
   const cats = [...byTop.entries()].sort((a, b) => b[1] - a[1]);
+  const thisMonth = new Map<string, number>();
+  for (const t of d.txs.filter((x) => x.direction === "out" && x.date >= monthStart)) thisMonth.set(d.topOf(t.category_id), (thisMonth.get(d.topOf(t.category_id)) ?? 0) + t.amount);
+  const months: { label: string; value: number }[] = [];
+  for (let i = 2; i >= 0; i--) {
+    const ref = new Date(Date.UTC(Number(ctx.today.slice(0, 4)), Number(ctx.today.slice(5, 7)) - 1 - i, 1));
+    const key = ref.toISOString().slice(0, 7);
+    months.push({ label: ref.toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" }), value: Math.round(d.txs.filter((t) => t.direction === "out" && t.date.startsWith(key)).reduce((s, t) => s + t.amount, 0)) });
+  }
   const weekly = [];
   for (let i = 7; i >= 0; i--) {
     const to = addDays(ctx.today, -i * 7);
@@ -110,6 +120,34 @@ async function Money() {
         </Panel>
         <Panel title="Spending per week">
           <Bars data={weekly} />
+        </Panel>
+      </Cols>
+      <Cols>
+        <Panel title="Budgets this month" aside={<Badge tone="neutral">ask Claude to set one</Badge>}>
+          {budgets.length === 0 ? (
+            <Empty>No budgets yet. Tell Claude, for example, “budget 6000 a month for eating out”.</Empty>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {budgets.map((b) => {
+                const used = thisMonth.get(b.category) ?? 0;
+                const over = used > b.monthly_amount;
+                return (
+                  <div key={b.category}>
+                    <div className="mb-1 flex justify-between text-sm">
+                      <span className="font-semibold">{b.category}</span>
+                      <span className={over ? "text-bad" : "text-muted"}>
+                        {inr(used)} of {inr(b.monthly_amount)}
+                      </span>
+                    </div>
+                    <Meter value={used} max={b.monthly_amount} tone={over ? "bad" : used > b.monthly_amount * 0.8 ? "warn" : "good"} />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </Panel>
+        <Panel title="Month by month">
+          <Bars data={months} />
         </Panel>
       </Cols>
       <Cols>

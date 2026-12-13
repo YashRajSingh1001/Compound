@@ -4,12 +4,14 @@ import { addDays } from "../dates";
 import { check, type Ctx } from "./load";
 
 export type Food = { id: string; date: string; meal: string; name: string; kcal: number; protein_g: number; carbs_g: number; fat_g: number; fiber_g: number; notes: string | null; eaten_at: string };
-export type Targets = { kcal: number; protein_g: number; carbs_g: number | null; fat_g: number | null; water_ml: number };
-export const DEFAULT_TARGETS: Targets = { kcal: 2200, protein_g: 130, carbs_g: null, fat_g: null, water_ml: 3000 };
+export type Targets = { kcal: number; protein_g: number; carbs_g: number | null; fat_g: number | null; water_ml: number; weight_goal_kg?: number | null };
+export const DEFAULT_TARGETS: Targets = { kcal: 2200, protein_g: 130, carbs_g: null, fat_g: null, water_ml: 3000, weight_goal_kg: null };
 
 export async function nutritionTargets({ db, userId }: Ctx): Promise<Targets> {
-  const res = await db.from("nutrition_targets").select("kcal, protein_g, carbs_g, fat_g, water_ml").eq("user_id", userId).maybeSingle();
-  return res.error || !res.data ? DEFAULT_TARGETS : (res.data as Targets);
+  const full = await db.from("nutrition_targets").select("kcal, protein_g, carbs_g, fat_g, water_ml, weight_goal_kg").eq("user_id", userId).maybeSingle();
+  if (!full.error) return full.data ? (full.data as Targets) : DEFAULT_TARGETS;
+  const base = await db.from("nutrition_targets").select("kcal, protein_g, carbs_g, fat_g, water_ml").eq("user_id", userId).maybeSingle();
+  return base.error || !base.data ? DEFAULT_TARGETS : (base.data as Targets);
 }
 
 export async function nutritionData(ctx: Ctx, days = 14) {

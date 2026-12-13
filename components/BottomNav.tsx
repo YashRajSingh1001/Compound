@@ -8,7 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const GROUPS = [
   { title: null, items: [NAV.today, NAV2.insights, NAV2.summary] },
   { title: "Track", items: [NAV2.workout, NAV2.nutrition, NAV2.money, NAV2.study, NAV2.instagram] },
-  { title: "Notes", items: [NAV.journal, NAV.vocab, NAV.vision, NAV.ideas, NAV.watchlist, NAV.todo, NAV.checkIn] },
+  { title: "Notes", items: [NAV.journal, NAV.vocab, NAV.vision, NAV.ideas, NAV.watchlist, NAV.todo, NAV.checkIn, NAV2.usage] },
 ];
 const TABS = [NAV.today, NAV2.insights, NAV2.summary, NAV2.workout, NAV.more];
 const UNDER_MORE = [
@@ -24,6 +24,7 @@ const UNDER_MORE = [
   NAV.watchlist.href,
   NAV.todo.href,
   NAV.checkIn.href,
+  NAV2.usage.href,
   "/export",
 ];
 

@@ -7,7 +7,7 @@ import { todoStats } from "@/lib/todo";
 
 export default function ProgressPage() {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-chip" aria-label="Loading progress" />}>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-[20px] bg-chip" aria-label="Loading progress" />}>
       <Progress />
     </Suspense>
   );

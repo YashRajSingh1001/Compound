@@ -86,8 +86,8 @@ export function registerNutritionTools(server: McpServer) {
     "set_nutrition_targets",
     {
       title: "Set nutrition targets",
-      description: "Set his daily calories, protein, carbs, fat and water goals. Only the fields you pass change.",
-      inputSchema: z.object({ kcal: z.number().int().min(800).max(6000).optional(), protein_g: z.number().int().min(20).max(400).optional(), carbs_g: z.number().int().min(0).max(800).optional(), fat_g: z.number().int().min(0).max(300).optional(), water_ml: z.number().int().min(500).max(8000).optional() }),
+      description: "Set his daily calories, protein, carbs, fat and water goals, and a goal weight in kg. Only the fields you pass change.",
+      inputSchema: z.object({ kcal: z.number().int().min(800).max(6000).optional(), protein_g: z.number().int().min(20).max(400).optional(), carbs_g: z.number().int().min(0).max(800).optional(), fat_g: z.number().int().min(0).max(300).optional(), water_ml: z.number().int().min(500).max(8000).optional(), weight_goal_kg: z.number().min(30).max(250).optional() }),
     },
     async (args: Record<string, number | undefined>) => {
       const res = await createAdminClient().from("nutrition_targets").upsert({ user_id: uid(), ...args, updated_at: new Date().toISOString() }, { onConflict: "user_id" });

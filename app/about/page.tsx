@@ -5,7 +5,7 @@ export const metadata = { title: "Compound: small daily wins that compound" };
 export default function AboutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 py-12 leading-relaxed">
-      <h1 className="font-serif text-5xl font-semibold tracking-tight">Compound</h1>
+      <h1 className="font-bold text-5xl tracking-tight">Compound</h1>
       <p className="text-lg text-muted">Small daily wins that compound.</p>
       <p>
         Compound is a personal tracker for goals, study, content, fitness and vocabulary. You talk to Claude about your day, Compound keeps

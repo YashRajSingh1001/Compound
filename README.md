@@ -30,6 +30,19 @@ Compound models commitments the way they actually work: **daily non-negotiables 
 - **Log from chat.** An MCP server lets Claude.ai log your day, add to-dos and journal entries, quiz you on vocab and report your week.
 - **Yours.** Export everything as JSON or any table as CSV. Light and dark themes. Installs on iPhone as a full-screen app.
 
+## Life ecosystem (v2)
+
+Compound grew from a tracker into one place for the whole day. The main input is a single Claude chat connected through MCP; the website and a Claude artifact are for reading.
+
+- **Insights and Summary:** report cards, weekly pace, deadlines, a consistency heatmap, a To do / In progress / Done board.
+- **Workout:** gym sessions with planned versus actual sets, run pace, and watch workouts that count only after a yes from the user.
+- **Study, Instagram:** course checklists, hours per week, follower growth against a dated goal.
+- **Nutrition:** meals, macros, water and weight, estimated by Claude from plain sentences.
+- **Money:** spending by category and subcategory (created on the fly), budgets, investments, and a separate bucket for accounts managed by someone else.
+- **Google Health:** steps, sleep, heart rate and workouts synced nightly through the Google Health API.
+- **Usage:** every tool call is logged so the project's own token cost can be measured against a 3% target.
+- **Design:** one system, phone layout in the style of a bold calendar app and laptop layout as sidebar dashboards, each in light and dark.
+
 ## Architecture
 
 ```mermaid

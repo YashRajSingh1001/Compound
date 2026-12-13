@@ -3,7 +3,7 @@ export const metadata = { title: "Compound privacy policy" };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 py-12 leading-relaxed">
-      <h1 className="font-serif text-4xl font-semibold tracking-tight">Privacy policy</h1>
+      <h1 className="font-bold text-4xl tracking-tight">Privacy policy</h1>
       <p className="text-muted">Compound is a personal, single-user tracker. This page says what it does with data.</p>
       <h2 className="text-xl font-semibold">What it reads</h2>
       <p>

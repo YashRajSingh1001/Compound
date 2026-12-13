@@ -44,7 +44,7 @@ export function CheckInFlow({ day, today, recent }: { day: DaySnapshot; today: s
             .map((progress) => (
               <WeeklyQuickLog key={progress.target.id} progress={progress} date={day.date} color={color(progress.target.area_id)} />
             ))}
-          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card">
+          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-[20px] border border-line bg-card">
             {day.weekly
               .filter((w) => !w.direct)
               .map((w) => (
@@ -94,7 +94,7 @@ export function CheckInFlow({ day, today, recent }: { day: DaySnapshot; today: s
       <CheckInDays selected={day.date} today={today} recent={recent} />
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <h1 className="font-serif font-semibold text-3xl tracking-tight">{past ? "Catching up" : "Evening check-in"}</h1>
+          <h1 className="font-bold text-3xl tracking-tight">{past ? "Catching up" : "Evening check-in"}</h1>
           <span className="label">{formatDay(day.date)}</span>
         </div>
         <div role="tablist" aria-label="Check-in sections" className="flex gap-1 rounded-full bg-chip p-1">

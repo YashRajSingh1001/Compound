@@ -5,7 +5,7 @@ import { IdeaCapture, IdeaCard } from "@/components/Ideas";
 import type { Idea } from "@/lib/ideas";
 import { createClient } from "@/lib/supabase/server";
 
-const card = "rounded-3xl border border-line bg-card p-5";
+const card = "rounded-[20px] border border-line bg-card p-5";
 // Categories get a stable colour from a small palette, by name.
 const PALETTE = ["#6366f1", "#ec4899", "#14b8a6", "#c08a3e", "#22c55e", "#f97316", "#0ea5e9", "#a855f7"];
 const colorFor = (name: string) => PALETTE[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTE.length];
@@ -19,7 +19,7 @@ const VIEWS = [
 
 export default function IdeasPage({ searchParams }: PageProps<"/ideas">) {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-chip" aria-label="Loading ideas" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-[20px] bg-chip" aria-label="Loading ideas" />}>
       <Ideas searchParams={searchParams} />
     </Suspense>
   );
@@ -55,7 +55,7 @@ async function Ideas({ searchParams }: { searchParams: PageProps<"/ideas">["sear
         <span className="label">
           {ideas.filter(VIEWS[0].match).length} active · {categories.length} {categories.length === 1 ? "category" : "categories"}
         </span>
-        <h1 className="font-serif font-semibold text-5xl leading-none tracking-tight lg:text-6xl">Ideas</h1>
+        <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Ideas</h1>
       </header>
 
       <section className={card}>

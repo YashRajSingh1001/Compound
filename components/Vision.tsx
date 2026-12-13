@@ -105,7 +105,7 @@ export function AddVision({ targets }: { targets: LinkableTarget[] }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-line text-muted transition hover:border-accent hover:text-accent"
+        className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-[20px] border-2 border-dashed border-line text-muted transition hover:border-accent hover:text-accent"
       >
         <span className="text-4xl leading-none">+</span>
         <span className="font-medium">New goal</span>
@@ -121,7 +121,7 @@ export function AddVision({ targets }: { targets: LinkableTarget[] }) {
           else setOpen(false);
         })
       }
-      className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5"
+      className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5"
     >
       <span className="label">New goal</span>
       <Fields targets={targets} />
@@ -173,7 +173,7 @@ export function VisionCard({ item, today, targets }: { item: VisionCardData; tod
             else setEditing(false);
           })
         }
-        className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5"
+        className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-5"
       >
         <span className="label">Edit goal</span>
         <Fields item={item} targets={targets} />
@@ -204,7 +204,7 @@ export function VisionCard({ item, today, targets }: { item: VisionCardData; tod
 
   return (
     <article
-      className={`group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl border border-line bg-card ${
+      className={`group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[20px] border border-line bg-card ${
         pending ? "opacity-70" : ""
       }`}
     >
@@ -248,8 +248,8 @@ export function VisionCard({ item, today, targets }: { item: VisionCardData; tod
 
       <div className="relative flex flex-col gap-2 p-5 text-white">
         {when && <span className="font-mono text-[11px] tracking-[0.14em] text-white/75 uppercase">{achieved ? "Achieved" : when}</span>}
-        <h2 className={`font-serif font-semibold text-3xl leading-tight ${achieved ? "line-through decoration-2" : ""}`}>{item.title}</h2>
-        {item.statement && <p className="font-serif font-semibold text-lg leading-snug text-white/90">&ldquo;{item.statement}&rdquo;</p>}
+        <h2 className={`font-bold text-3xl leading-tight ${achieved ? "line-through decoration-2" : ""}`}>{item.title}</h2>
+        {item.statement && <p className="font-bold text-lg leading-snug text-white/90">&ldquo;{item.statement}&rdquo;</p>}
         {item.progress && (
           <div className="flex flex-col gap-1.5 pt-1">
             <ProgressBar value={item.progress.done} max={item.progress.total} color="var(--accent)" />

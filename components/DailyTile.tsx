@@ -113,7 +113,7 @@ export function DailyTile({
 
   return (
     <div
-      className={`rise overflow-hidden rounded-3xl border bg-card transition-colors ${
+      className={`rise overflow-hidden rounded-[20px] border bg-card transition-colors ${
         done ? "border-good/50" : "border-line"
       } ${pending ? "opacity-80" : ""}`}
       style={{ animationDelay: `${index * 50}ms` }}
