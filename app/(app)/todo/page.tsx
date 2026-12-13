@@ -39,10 +39,11 @@ async function Todo({ searchParams }: { searchParams: PageProps<"/todo">["search
           <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">Commitments · {formatDay(date)}</span>
           <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">To-do</h1>
         </div>
-        <div className="w-full lg:max-w-xl">
-          <QuickAdd date={date} areas={areas} />
-        </div>
       </header>
+
+      <div className="w-full">
+        <QuickAdd date={date} areas={areas} />
+      </div>
 
       <section aria-label="Consistency" className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat

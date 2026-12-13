@@ -61,10 +61,11 @@ async function Watchlist({ searchParams }: { searchParams: PageProps<"/watchlist
           </span>
           <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Watchlist</h1>
         </div>
-        <div className="w-full lg:max-w-xl">
-          <WatchAdd />
-        </div>
       </header>
+
+      <div className="w-full">
+        <WatchAdd />
+      </div>
 
       <section className={`${card} flex flex-col gap-4`}>
         <p className="font-bold text-2xl">
