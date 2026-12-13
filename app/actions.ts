@@ -132,6 +132,14 @@ export async function setTaskDone(taskId: string, done: boolean, date: string) {
   refresh();
 }
 
+export async function dropTask(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  const supabase = await createClient();
+  check((await supabase.from("tasks").delete().eq("id", id)).error);
+  refresh();
+}
+
 /** Push an open task to the next day. */
 export async function moveTaskToTomorrow(taskId: string, date: string) {
   assertDate(date);

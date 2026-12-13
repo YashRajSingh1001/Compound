@@ -43,13 +43,13 @@ async function Vocab({ searchParams }: { searchParams: PageProps<"/vocab">["sear
 
   return (
     <>
-      <header className="flex items-end justify-between gap-4">
+      <header className="photo flex items-end justify-between gap-4 min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/study.jpg)" }}>
         <div className="flex flex-col gap-1">
-          <span className="label">{formatDay(date)} · {state.perDay} words a day</span>
+          <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">{formatDay(date)} · {state.perDay} words a day</span>
           <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Vocab</h1>
         </div>
         <span
-          className={`rounded-full px-3 py-1.5 text-sm font-medium ${done ? "bg-good-soft text-good" : "bg-chip text-muted"}`}
+          className={`rounded-full px-3 py-1.5 text-sm font-medium ${done ? "bg-good-soft text-good" : "bg-chip opacity-90"}`}
         >
           {done ? "✓ Done for today" : state.due.length ? `${state.due.length} to review` : "Today's words to learn"}
         </span>

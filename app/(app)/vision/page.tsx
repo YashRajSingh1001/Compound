@@ -18,12 +18,12 @@ async function Vision() {
 
   return (
     <>
-      <header className="flex flex-col gap-1">
-        <span className="label">
+      <header className="photo flex flex-col gap-1 min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/sunrise.jpg)" }}>
+        <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">
           {open} {open === 1 ? "goal" : "goals"} in sight · {items.length - open} achieved
         </span>
         <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Vision</h1>
-        <p className="font-bold text-xl text-muted">See it every day. Then go do the work.</p>
+        <p className="font-bold text-xl opacity-90">See it every day. Then go do the work.</p>
       </header>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (

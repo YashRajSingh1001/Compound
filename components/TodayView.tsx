@@ -7,6 +7,7 @@ import type { TodayV2 } from "@/lib/v2/streaks";
 import { GymPlan } from "./GymPlan";
 import { HabitTiles } from "./HabitTiles";
 import { TaskList } from "./TaskList";
+import { Wins } from "./Wins";
 import { CountdownHero, TodayHeader, WeekStrip } from "./TodayHeader";
 import { VisionBanner } from "./VisionBanner";
 
@@ -40,6 +41,10 @@ export function TodayView({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-12">
           <CountdownHero headline={headline} sub={heroSub} done={doneNow.length} total={v2.habits.length} left={left} />
+        </div>
+
+        <div className="lg:col-span-12">
+          <Wins wins={v2.wins} />
         </div>
 
         <div className="lg:col-span-12">

@@ -44,10 +44,10 @@ const DESCRIPTIONS: Record<(typeof EXPORT_TABLES)[number], string> = {
 export default function ExportPage() {
   return (
     <>
-      <header className="flex flex-col gap-1">
-        <span className="label">Your data</span>
+      <header className="photo flex flex-col gap-1 min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/data.jpg)" }}>
+        <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">Your data</span>
         <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Export</h1>
-        <p className="max-w-xl text-muted">
+        <p className="max-w-xl opacity-90">
           Everything Loop stores is yours. Download it all as one JSON file, or one table at a time as CSV for Excel or pandas.
         </p>
       </header>

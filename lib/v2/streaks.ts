@@ -61,6 +61,7 @@ export type TodayV2 = {
   habits: Habit[];
   week: { date: string; level: number }[];
   nextDeadline: { title: string; daysLeft: number } | null;
+  wins: string[];
   plan: { date: string; focus: string; done: boolean; isToday: boolean; past: boolean }[];
 };
 
@@ -152,5 +153,31 @@ export async function todayV2(ctx: Ctx): Promise<TodayV2> {
     const date = addDays(weekNow, r.weekday);
     return { date, focus: r.focus, done: entries.some((e) => e.date === date && e.kind === "workout"), isToday: date === today, past: date < today };
   });
-  return { habits, week, nextDeadline, plan };
+  const inWeek = (d: string) => d >= weekNow && d <= today;
+  const wk = entries.filter((e) => inWeek(e.date));
+  const gymDays = new Set(wk.filter((e) => e.kind === "workout").map((e) => e.date)).size;
+  const runDays = new Set(wk.filter((e) => e.kind === "run").map((e) => e.date)).size;
+  const studyMin = wk.filter((e) => e.area === "study").reduce((a, e) => a + Number(e.minutes ?? 0), 0);
+  const posted = wk.filter((e) => e.kind === "posted").reduce((a, e) => a + Number(e.n ?? 1), 0);
+  const vocabWeek = [...vocabDays].filter(inWeek).length;
+  const journalWeek = [...journalDays].filter(inWeek).length;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const wins: string[] = [];
+  if (gymDays) wins.push(`${plural(gymDays, "gym day")} this week`);
+  if (runDays) wins.push(`${plural(runDays, "run")} this week`);
+  if (studyMin >= 30) wins.push(`${Math.floor(studyMin / 60)}h ${String(studyMin % 60).padStart(2, "0")}m of study`);
+  if (posted) wins.push(`${plural(posted, "reel")} posted`);
+  if (vocabWeek) wins.push(`Vocab on ${plural(vocabWeek, "day")}`);
+  if (journalWeek) wins.push(`${plural(journalWeek, "journal entry").replace("entrys", "entries")}`);
+  for (const h of habits) {
+    const unit = h.unit === "week" ? "week" : "day";
+    for (const m of [30, 14, 7, 3]) {
+      if (h.current >= m) {
+        wins.push(`${h.label}: ${m} ${unit}s in a row`);
+        break;
+      }
+    }
+    if (h.cadence === "weekly" && h.met) wins.push(`${h.label} target hit for the week`);
+  }
+  return { habits, week, nextDeadline, plan, wins };
 }

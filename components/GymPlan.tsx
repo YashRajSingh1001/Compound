@@ -20,7 +20,7 @@ export function GymPlan({ plan, gymDone, gymNeed }: { plan: TodayV2["plan"]; gym
         {plan.map((p) => (
           <div key={p.date} className={`rounded-2xl px-3 py-2.5 text-sm ${p.done ? "bg-good-soft text-good" : p.isToday ? "bg-accent text-on-accent" : "bg-chip text-muted"}`}>
             <div className="text-[11px] font-bold tracking-wider uppercase">{DAY(p.date)}{p.done ? " ✓" : ""}</div>
-            <div className="font-semibold capitalize">{p.focus}</div>
+            <div className="font-semibold first-letter:uppercase">{p.focus}</div>
           </div>
         ))}
       </div>

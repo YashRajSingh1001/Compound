@@ -51,8 +51,8 @@ async function Ideas({ searchParams }: { searchParams: PageProps<"/ideas">["sear
 
   return (
     <>
-      <header className="flex flex-col gap-1">
-        <span className="label">
+      <header className="photo flex flex-col gap-1 min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/data.jpg)" }}>
+        <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">
           {ideas.filter(VIEWS[0].match).length} active · {categories.length} {categories.length === 1 ? "category" : "categories"}
         </span>
         <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Ideas</h1>

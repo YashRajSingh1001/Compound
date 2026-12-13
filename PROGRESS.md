@@ -53,6 +53,13 @@ Last updated: 13 Dec 2026 (evening).
 - [x] Today page moved off the old v1 data onto live data.
 - [x] Gym plan card on Today, with `set_workout_plan` in chat to change it. Needs migration 0014 (run it, then the plan is seeded).
 
+### Built overnight
+- [x] Evening check-in page on live data: rate the day, see habits and what was logged.
+- [x] Wins strip on Today (positive only), with streak milestones at 3, 7, 14 and 30.
+- [x] To-do: "Clear the old ones" section with Drop buttons for items older than 14 days.
+- [x] Photo banners on Journal, Vocab, Vision, Ideas, Watchlist, Export and To-do.
+- [x] Sunday evening reminder leads with the week's wins.
+
 ### Ideas in the pipeline
 - [x] Slim down: removed `get_dashboard_data` (it was only for the artifact, about 35k tokens a call).
 - [x] Export page: includes the new tables.

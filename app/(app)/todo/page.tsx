@@ -5,7 +5,8 @@ import { QuickAdd } from "@/components/QuickAdd";
 import { TaskList } from "@/components/TaskList";
 import { getToday, loadTodo } from "@/lib/data";
 import { formatDay } from "@/lib/dates";
-import { todoStats } from "@/lib/todo";
+import { carriedDays, todoStats } from "@/lib/todo";
+import { dropTask } from "@/app/actions";
 
 // Groq calls (verdict, vocab words, quick add) can take 10–20 s; the default limit may be shorter.
 export const maxDuration = 60;
@@ -33,9 +34,9 @@ async function Todo({ searchParams }: { searchParams: PageProps<"/todo">["search
 
   return (
     <>
-      <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <header className="photo flex flex-col gap-4 p-6 lg:flex-row lg:items-end lg:justify-between lg:p-8" style={{ backgroundImage: "url(/img/desk.jpg)" }}>
         <div className="flex flex-col gap-1">
-          <span className="label">Commitments · {formatDay(date)}</span>
+          <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">Commitments · {formatDay(date)}</span>
           <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">To-do</h1>
         </div>
         <div className="w-full lg:max-w-xl">
@@ -78,6 +79,28 @@ async function Todo({ searchParams }: { searchParams: PageProps<"/todo">["search
           <span className="truncate text-xs text-muted">Last 6 weeks · this week right</span>
         </div>
       </section>
+
+      {open.filter((t) => carriedDays(t, date) >= 14).length > 0 && (
+        <section className={card}>
+          <span className="label">Clear the old ones</span>
+          <p className="mt-1 text-sm text-muted">These have been on the list two weeks or more. Keep only what you still mean to do. Dropping one removes it for good.</p>
+          <ul className="mt-3 flex flex-col">
+            {open
+              .filter((t) => carriedDays(t, date) >= 14)
+              .map((t) => (
+                <li key={t.id} className="flex items-center justify-between gap-3 border-t border-line py-2.5 first:border-t-0">
+                  <span className="min-w-0 text-sm">
+                    {t.title} <span className="text-xs text-muted">· {carriedDays(t, date)} days</span>
+                  </span>
+                  <form action={dropTask}>
+                    <input type="hidden" name="id" value={t.id} />
+                    <button className="shrink-0 rounded-full bg-chip px-3 py-1.5 text-xs font-bold hover:bg-bad-soft hover:text-bad">Drop</button>
+                  </form>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
 
       <nav aria-label="Categories" className="flex flex-wrap gap-2">
         <Link

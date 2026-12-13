@@ -35,8 +35,8 @@ async function Journal({ searchParams }: { searchParams: PageProps<"/journal">["
 
   return (
     <>
-      <header className="flex flex-col gap-1">
-        <span className="label">{asked === today ? `Today · ${formatDay(today)}` : formatDay(asked)}</span>
+      <header className="photo flex flex-col gap-1 min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/calm.jpg)" }}>
+        <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">{asked === today ? `Today · ${formatDay(today)}` : formatDay(asked)}</span>
         <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Journal</h1>
       </header>
 

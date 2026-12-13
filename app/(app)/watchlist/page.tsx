@@ -54,9 +54,9 @@ async function Watchlist({ searchParams }: { searchParams: PageProps<"/watchlist
 
   return (
     <>
-      <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <header className="photo flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between min-h-[150px] justify-end p-6 lg:min-h-[190px] lg:p-8" style={{ backgroundImage: "url(/img/desk.jpg)" }}>
         <div className="flex flex-col gap-1">
-          <span className="label">
+          <span className="text-[11px] font-bold tracking-[0.14em] uppercase opacity-80">
             {open.length} to watch, read or hear · {inbox.length} in the inbox
           </span>
           <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Watchlist</h1>

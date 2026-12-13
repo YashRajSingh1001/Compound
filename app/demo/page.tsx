@@ -21,6 +21,7 @@ async function DemoToday() {
   const day = buildDay(demoInput(today));
   const mon = weekStart(today);
   const v2: TodayV2 = {
+    wins: ["2 gym days this week", "2 runs this week", "3h 40m of study", "Vocab on 5 days", "Vocab: 7 days in a row", "Runs target hit for the week"],
     plan: [
       { date: addDays(mon, 1), focus: "chest and back", done: true, isToday: false, past: true },
       { date: addDays(mon, 3), focus: "legs", done: false, isToday: false, past: false },
