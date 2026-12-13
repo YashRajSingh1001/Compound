@@ -122,4 +122,29 @@ export function registerActivityTools(server: McpServer) {
       return text(`Deleted: ${formatDay(found.data.date)} ${found.data.text}`);
     },
   );
+
+  server.registerTool(
+    "set_workout_plan",
+    {
+      title: "Set the weekly gym plan",
+      description:
+        "Replace Yash's planned gym days. Give each planned day and what it targets, e.g. tue: chest and back, thu: legs, sun: shoulders and arms. The days are a guide: the streak counts gym days per week, whichever day they happen. Pass an empty list to clear the plan.",
+      inputSchema: z.object({
+        days: z.array(z.object({ weekday: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]), focus: z.string().min(1).max(80) })).max(7),
+      }),
+    },
+    async (args: { days: { weekday: "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"; focus: string }[] }) => {
+      const db = createAdminClient();
+      const user = uid();
+      const order = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+      const removed = await db.from("workout_plan").delete().eq("user_id", user);
+      if (removed.error) return text(`Couldn't clear the old plan: ${removed.error.message}`, true);
+      if (args.days.length) {
+        const rows = args.days.map((d) => ({ user_id: user, weekday: order.indexOf(d.weekday), focus: d.focus.trim() }));
+        const saved = await db.from("workout_plan").insert(rows);
+        if (saved.error) return text(`Couldn't save the plan: ${saved.error.message}`, true);
+      }
+      return text(args.days.length ? `Gym plan saved: ${args.days.map((d) => `${d.weekday} ${d.focus}`).join(", ")}.` : "Gym plan cleared.");
+    },
+  );
 }

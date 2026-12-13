@@ -21,6 +21,11 @@ async function DemoToday() {
   const day = buildDay(demoInput(today));
   const mon = weekStart(today);
   const v2: TodayV2 = {
+    plan: [
+      { date: addDays(mon, 1), focus: "chest and back", done: true, isToday: false, past: true },
+      { date: addDays(mon, 3), focus: "legs", done: false, isToday: false, past: false },
+      { date: addDays(mon, 6), focus: "shoulders and arms", done: false, isToday: false, past: false },
+    ],
     nextDeadline: { title: "Cloud ML certification", daysLeft: 21 },
     week: Array.from({ length: 7 }, (_, i) => ({ date: addDays(mon, i), level: addDays(mon, i) > today ? 0 : i % 3 === 2 ? 1 : 2 })),
     habits: [

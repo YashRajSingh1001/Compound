@@ -4,6 +4,7 @@ import type { DaySnapshot } from "@/lib/snapshot";
 import type { VisionCardData } from "@/lib/vision";
 import { lineOfTheDay } from "@/lib/quotes";
 import type { TodayV2 } from "@/lib/v2/streaks";
+import { GymPlan } from "./GymPlan";
 import { HabitTiles } from "./HabitTiles";
 import { TaskList } from "./TaskList";
 import { CountdownHero, TodayHeader, WeekStrip } from "./TodayHeader";
@@ -48,6 +49,12 @@ export function TodayView({
           </div>
           <HabitTiles habits={v2.habits} />
         </div>
+
+        {v2.plan.length > 0 && (
+          <div className="lg:col-span-12">
+            <GymPlan plan={v2.plan} gymDone={v2.habits.find((h) => h.key === "gym")?.have ?? 0} gymNeed={v2.habits.find((h) => h.key === "gym")?.need ?? 3} />
+          </div>
+        )}
 
         {vision && (
           <div className="lg:col-span-12">

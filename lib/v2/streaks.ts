@@ -61,18 +61,20 @@ export type TodayV2 = {
   habits: Habit[];
   week: { date: string; level: number }[];
   nextDeadline: { title: string; daysLeft: number } | null;
+  plan: { date: string; focus: string; done: boolean; isToday: boolean; past: boolean }[];
 };
 
 export async function todayV2(ctx: Ctx): Promise<TodayV2> {
   const today = ctx.today;
   const from = addDays(today, -(WINDOW_DAYS - 1));
-  const [entries, journal, vocab, checkins, targets, goals] = await Promise.all([
+  const [entries, journal, vocab, checkins, targets, goals, planRows] = await Promise.all([
     entriesBetween(ctx, from, today),
     ctx.db.from("journal_entries").select("entry_date").eq("user_id", ctx.userId).gte("entry_date", from).lte("entry_date", today),
     ctx.db.from("vocab_reviews").select("reviewed_on").eq("user_id", ctx.userId).gte("reviewed_on", from).lte("reviewed_on", today),
     ctx.db.from("day_checkins").select("date").eq("user_id", ctx.userId).gte("date", from).lte("date", today),
     ctx.db.from("weekly_targets").select("*").eq("user_id", ctx.userId).eq("active", true),
     ctx.db.from("goals").select("title, deadline, status").eq("user_id", ctx.userId).not("deadline", "is", null).gte("deadline", today).order("deadline").limit(8),
+    ctx.db.from("workout_plan").select("weekday, focus").eq("user_id", ctx.userId).order("weekday"),
   ]);
 
   const weekly = (check(targets) as WeeklyTarget[]) ?? [];
@@ -146,5 +148,9 @@ export async function todayV2(ctx: Ctx): Promise<TodayV2> {
     return hits === 0 ? 0 : hits >= total - 1 ? 2 : 1;
   };
   const week = Array.from({ length: 7 }, (_, i) => addDays(weekNow, i)).map((date) => ({ date, level: date > today ? 0 : dayLevel(date) }));
-  return { habits, week, nextDeadline };
+  const plan = ((planRows.error ? [] : planRows.data) as { weekday: number; focus: string }[]).map((r) => {
+    const date = addDays(weekNow, r.weekday);
+    return { date, focus: r.focus, done: entries.some((e) => e.date === date && e.kind === "workout"), isToday: date === today, past: date < today };
+  });
+  return { habits, week, nextDeadline, plan };
 }
