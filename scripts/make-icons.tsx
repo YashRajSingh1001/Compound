@@ -1,15 +1,15 @@
 import { writeFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 
-const ACCENT = "#7443df";
-const PAPER = "#fbfaf7";
+const ACCENT = "#0D0E10";
+const PAPER = "#F2F3F6";
 
 async function loadFont(): Promise<ArrayBuffer> {
-  const css = await fetch("https://fonts.googleapis.com/css2?family=Jost:wght@600", {
+  const css = await fetch("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700", {
     headers: { "User-Agent": "Mozilla/4.0" },
   }).then((r) => r.text());
   const url = css.match(/src:\s*url\(([^)]+)\)/)?.[1];
-  if (!url) throw new Error("Couldn't find the Jost font file");
+  if (!url) throw new Error("Couldn't find the Plus Jakarta Sans font file");
   return fetch(url).then((r) => r.arrayBuffer());
 }
 
@@ -26,7 +26,7 @@ function Icon({ size, padding }: { size: number; padding: number }) {
         background: ACCENT,
       }}
     >
-      <div style={{ fontFamily: "Jost", fontWeight: 600, fontSize: letter, lineHeight: 1, color: PAPER, marginTop: -letter * 0.06 }}>
+      <div style={{ fontFamily: "Jakarta", fontWeight: 700, fontSize: letter, lineHeight: 1, color: PAPER, marginTop: -letter * 0.06 }}>
         C
       </div>
     </div>
@@ -46,7 +46,7 @@ async function main() {
     const image = new ImageResponse(<Icon size={size} padding={padding} />, {
       width: size,
       height: size,
-      fonts: [{ name: "Jost", data: font, style: "normal", weight: 600 }],
+      fonts: [{ name: "Jakarta", data: font, style: "normal", weight: 700 }],
     });
     await writeFile(file, Buffer.from(await image.arrayBuffer()));
     console.log(`wrote ${file}`);

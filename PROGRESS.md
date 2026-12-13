@@ -56,11 +56,11 @@ Last updated: 13 Dec 2026 (evening).
 - [x] Weekly review page (wins, misses, last week against the week before, next week).
 - [x] Speed: server moved to Mumbai (`bom1`), one fewer sign-in check per page, dashboard queries run in parallel.
 - [ ] Speed check after deploy: open `/api/health` and read `region` and `db_ms`. If `db_ms` is still above about 300, try a different region in `vercel.json` (the Supabase region decides).
-- [ ] Demo mode (`/demo`): rebuild it in the new sidebar layout with fake data, for the portfolio.
-- [ ] PWA icon to match the chosen name.
-- [ ] Journal import from the old Google Doc (needs the export file).
-- [ ] Food-photo logging in chat.
-- [ ] First-week check: confirm the 13 Dec+ watch workouts arrive in the waiting list and nothing leaks into counts.
+- [x] Demo mode (`/demo`): new sidebar layout, plus Insights, Workout, Nutrition and Money pages with sample data.
+- [x] PWA icon redrawn in the new colours (dark tile, white C). Redo it once a name is chosen.
+- [x] Journal importer built: `npm run import:journal -- file.txt` (dry run by default). See `docs/journal-import.md`. Still needs Yash to export the old doc as .txt.
+- [x] Food-photo logging: Claude reads meal photos in chat and calls `log_meal` (rule added to the Project instructions).
+- [ ] First-week check: after tonight's 22:00 IST sync, confirm watch workouts from 13 Dec arrive in the waiting list (Workout page banner or `get_unconfirmed_workouts`) and nothing leaks into counts. Could not be tested yet: no watch workouts exist since 13 Dec.
 
 ### Decisions
 - Claude artifact: abandoned, not deleted. Nothing updates it. Delete it from claude.ai whenever wanted.
