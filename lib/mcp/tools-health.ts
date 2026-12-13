@@ -2,6 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { addDays, formatDay, formatMinutes, todayIST } from "../dates";
+import { paceText } from "../v2/summary";
 import { syncHealth } from "../google-health/sync";
 import { createAdminClient } from "../supabase/admin";
 
@@ -73,6 +74,81 @@ export function registerHealthTools(server: McpServer) {
       } catch (error) {
         return text(error instanceof Error ? error.message : String(error), true);
       }
+    },
+  );
+
+  server.registerTool(
+    "get_unconfirmed_workouts",
+    {
+      title: "Get watch workouts waiting for confirmation",
+      description:
+        "Workouts the watch recorded that Yash has not yet said yes or no to (last 14 days, 15 minutes or longer). Nothing from the watch counts toward his gym or run targets until he confirms it. Ask him about each one in a single short line, then call confirm_workout with his answer. Never confirm on his behalf.",
+      inputSchema: z.object({}),
+      annotations: { readOnlyHint: true },
+    },
+    async () => {
+      const today = todayIST();
+      const { data, error } = await createAdminClient()
+        .from("workout_sessions")
+        .select("id, date, kind, focus, duration_min, distance_km, avg_hr")
+        .eq("user_id", userId())
+        .eq("source", "fitbit")
+        .is("confirmed", null)
+        .gte("date", addDays(today, -14))
+        .gte("duration_min", 15)
+        .order("date", { ascending: false })
+        .limit(15);
+      if (error) return text(error.message, true);
+      const rows = (data ?? []) as { id: string; date: string; kind: string; focus: string | null; duration_min: number; distance_km: number | null; avg_hr: number | null }[];
+      if (!rows.length) return text("Nothing waiting for confirmation.");
+      return text(
+        rows
+          .map(
+            (r) =>
+              `- ${formatDay(r.date)}: ${r.focus ?? r.kind} (${r.kind}) · ${formatMinutes(Number(r.duration_min))}${r.distance_km ? ` · ${Number(r.distance_km).toFixed(1)} km · ${paceText(Number(r.duration_min), Number(r.distance_km))}` : ""}${r.avg_hr ? ` · avg HR ${r.avg_hr}` : ""} [id ${r.id}]`,
+          )
+          .join("\n"),
+      );
+    },
+  );
+
+  server.registerTool(
+    "confirm_workout",
+    {
+      title: "Confirm or dismiss a watch workout",
+      description:
+        "Record Yash's answer about a watch workout. count_as gym adds it to this week's gym sessions, run adds it to this week's runs, none dismisses it (a walk, a duplicate, not a real session). Only call it after he has answered for that workout.",
+      inputSchema: z.object({ id: z.string().uuid(), count_as: z.enum(["gym", "run", "none"]) }),
+    },
+    async (args: { id: string; count_as: "gym" | "run" | "none" }) => {
+      const db = createAdminClient();
+      const { data: session, error } = await db
+        .from("workout_sessions")
+        .select("id, date, kind, focus, duration_min, distance_km")
+        .eq("user_id", userId())
+        .eq("id", args.id)
+        .maybeSingle();
+      if (error) return text(error.message, true);
+      if (!session) return text("No workout with that id.", true);
+      const upd = await db.from("workout_sessions").update({ confirmed: args.count_as !== "none" }).eq("id", session.id);
+      if (upd.error) return text(upd.error.message, true);
+      if (args.count_as === "none") return text(`Dismissed: ${formatDay(session.date)} ${session.focus ?? session.kind}.`);
+      const existing = await db.from("log_entries").select("id").eq("user_id", userId()).eq("session_id", session.id).maybeSingle();
+      if (!existing.data) {
+        const minutes = session.duration_min ? Math.round(Number(session.duration_min)) : null;
+        const ins = await db.from("log_entries").insert({
+          user_id: userId(),
+          date: session.date,
+          area: "fitness",
+          kind: args.count_as === "run" ? "run" : "workout",
+          minutes,
+          text: `${args.count_as === "run" ? "Run" : "Gym session"} confirmed from the watch${session.distance_km ? `: ${Number(session.distance_km).toFixed(1)} km` : ""}${minutes ? ` in ${minutes} min` : ""}`,
+          session_id: session.id,
+          source: "fitbit",
+        });
+        if (ins.error) return text(ins.error.message, true);
+      }
+      return text(`Counted: ${formatDay(session.date)} ${session.focus ?? session.kind} as a ${args.count_as === "run" ? "run" : "gym session"}.`);
     },
   );
 }

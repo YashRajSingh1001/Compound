@@ -19,6 +19,22 @@ export async function dashboardData(ctx: Ctx) {
     ctx.db.from("vocab_reviews").select("reviewed_on, correct").eq("user_id", ctx.userId).gte("reviewed_on", addDays(date, -83)),
   ]);
 
+  const healthRows = await ctx.db
+    .from("health_daily")
+    .select("date, steps, distance_m, active_kcal, hr_avg, sleep_min, weight_kg")
+    .eq("user_id", ctx.userId)
+    .gte("date", addDays(date, -13))
+    .lte("date", date)
+    .order("date");
+  const waiting = await ctx.db
+    .from("workout_sessions")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", ctx.userId)
+    .eq("source", "fitbit")
+    .is("confirmed", null)
+    .gte("date", addDays(date, -14))
+    .gte("duration_min", 15);
+
   const days = [];
   for (let d = from; d <= date; d = addDays(d, 1)) {
     const list = entries.filter((e) => e.date === d);
@@ -79,6 +95,8 @@ export async function dashboardData(ctx: Ctx) {
       hr: r.avg_hr,
     })),
     sessions: check(sessions),
+    health: healthRows.error ? [] : (healthRows.data ?? []),
+    pendingWorkouts: waiting.error ? 0 : (waiting.count ?? 0),
     followers: (check(followers) as { date: string; value: number }[]).map((f) => ({ date: f.date, value: Number(f.value) })),
     log,
   };

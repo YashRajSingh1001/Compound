@@ -302,7 +302,17 @@ export function registerV2Tools(server: McpServer) {
     },
     async (args: { date?: string }) => {
       const ctx = context();
-      return text(summaryText(await dashboardSummary(ctx, args.date ?? ctx.today)));
+      const base = summaryText(await dashboardSummary(ctx, args.date ?? ctx.today));
+      const waiting = await ctx.db
+        .from("workout_sessions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", ctx.userId)
+        .eq("source", "fitbit")
+        .is("confirmed", null)
+        .gte("date", addDays(ctx.today, -14))
+        .gte("duration_min", 15);
+      const n = waiting.count ?? 0;
+      return text(n ? `${base}\n\nWatch workouts waiting for his yes or no: ${n} (call get_unconfirmed_workouts and ask)` : base);
     },
   );
 

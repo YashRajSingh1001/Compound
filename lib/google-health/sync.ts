@@ -189,23 +189,7 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
         .single();
       if (error) throw new Error(error.message);
       result.workouts += 1;
-      if (sessionKind === "run" && data) {
-        const { data: existing } = await db.from("log_entries").select("id").eq("user_id", userId).eq("session_id", data.id).maybeSingle();
-        if (!existing) {
-          const minutes = Number.isFinite(seconds) ? Math.round(seconds / 60) : null;
-          await db.from("log_entries").insert({
-            user_id: userId,
-            date: day,
-            area: "fitness",
-            kind: "run",
-            minutes,
-            text: `Run from Google Health: ${distanceKm ? `${distanceKm.toFixed(1)} km` : "distance unknown"}${minutes ? ` in ${minutes} min` : ""}`,
-            session_id: data.id,
-            source: "fitbit",
-          });
-          result.runs += 1;
-        }
-      }
+      if (sessionKind === "run" && data) result.runs += 1;
     }
   });
 
