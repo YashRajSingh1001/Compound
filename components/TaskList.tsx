@@ -21,14 +21,9 @@ export function CategoryChip({ area }: { area: Area }) {
   );
 }
 
-/** "Carried 2 days": amber for a day or two, red from three. */
 export function CarryBadge({ days }: { days: number }) {
-  if (days <= 0) return null;
-  return (
-    <span className={`rounded-full px-2 py-0.5 ${days >= 3 ? "bg-bad-soft text-bad" : "bg-warn-soft text-warn"}`}>
-      Carried {days} {days === 1 ? "day" : "days"}
-    </span>
-  );
+  if (days < 7) return null;
+  return <span className="rounded-full bg-chip px-2 py-0.5 text-muted">On the list {days} days</span>;
 }
 
 /**
