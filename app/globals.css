@@ -1,131 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #E5EAF5;
-  --foreground: #0D0E10;
+  --background: #FFF4D9;
+  --foreground: #1B1530;
   --card: #FFFFFF;
-  --muted: #59595E;
-  --line: #D3DBEC;
-  --chip: #EDF1FA;
-  --accent: #2A4ECE;
-  --accent-soft: #E1E8FB;
+  --muted: #5B5470;
+  --line: #EADFC3;
+  --chip: #FBEBC4;
+  --accent: #6A3DFF;
+  --accent-soft: #E7DEFF;
   --on-accent: #FFFFFF;
-  --label: #59595E;
-  --good: #2F7D4E;
-  --good-soft: #E1F1E7;
-  --warn: #9A6200;
-  --warn-soft: #FBEED2;
-  --bad: #C42B3A;
-  --bad-soft: #FBE3E6;
+  --label: #5B5470;
+  --good: #067A55;
+  --good-soft: #C9F5E0;
+  --warn: #B45309;
+  --warn-soft: #FFE19A;
+  --bad: #D01440;
+  --bad-soft: #FFD0DA;
+  --ink: #1B1530;
+  --pop: #FF4F8B;
+  --pop-soft: #FFD6E6;
+  --sun: #FFD23F;
+  --shadow-ink: #1B1530;
   color-scheme: light;
-}
-
-@media (min-width: 1024px) {
-:root {
-  --background: #F6F9FA;
-  --foreground: #131811;
-  --card: #FFFFFF;
-  --muted: #5E6B8F;
-  --line: #E3EAED;
-  --chip: #EEF2F5;
-  --accent: #2F5FD0;
-  --accent-soft: #E4EEFB;
-  --on-accent: #FFFFFF;
-  --label: #5E6B8F;
-  --good: #17692F;
-  --good-soft: #E3F3E8;
-  --warn: #8A5A00;
-  --warn-soft: #FFF3DC;
-  --bad: #9B1C1C;
-  --bad-soft: #FDE8E8;
-  color-scheme: light;
-}
 }
 
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
-  --background: #0D0E10;
-  --foreground: #F2F3F6;
-  --card: #16181E;
-  --muted: #A8B0BD;
-  --line: #272B36;
-  --chip: #20232C;
-  --accent: #8FA5FF;
-  --accent-soft: #1B2347;
-  --on-accent: #0D0E10;
-  --label: #A8B0BD;
-  --good: #6FCF8B;
-  --good-soft: #15251A;
-  --warn: #F0B85A;
-  --warn-soft: #2B2111;
-  --bad: #FF7D88;
-  --bad-soft: #2C1618;
-  color-scheme: dark;
-}
-}
-
-@media (prefers-color-scheme: dark) and (min-width: 1024px) {
-:root:not([data-theme="light"]) {
-  --background: #111312;
-  --foreground: #EDEFEA;
-  --card: #1A1D1B;
-  --muted: #9FB0BC;
-  --line: #2A2F2C;
-  --chip: #212522;
-  --accent: #7EA2FF;
-  --accent-soft: #1C2745;
-  --on-accent: #0D0E10;
-  --label: #9FB0BC;
-  --good: #6FCF8B;
-  --good-soft: #15251A;
-  --warn: #F0B85A;
-  --warn-soft: #2B2111;
-  --bad: #FF7D88;
-  --bad-soft: #2C1618;
+  --background: #14102A;
+  --foreground: #F5F1FF;
+  --card: #221B45;
+  --muted: #B7AEDB;
+  --line: #3A3166;
+  --chip: #2D2557;
+  --accent: #A68BFF;
+  --accent-soft: #3A2D80;
+  --on-accent: #14102A;
+  --label: #B7AEDB;
+  --good: #3DE0A0;
+  --good-soft: #12372B;
+  --warn: #FFC24B;
+  --warn-soft: #43330F;
+  --bad: #FF7192;
+  --bad-soft: #4A1A2C;
+  --ink: #6B5CC4;
+  --pop: #FF6FA3;
+  --pop-soft: #4A1D3A;
+  --sun: #FFD23F;
+  --shadow-ink: #07051A;
   color-scheme: dark;
 }
 }
 
 :root[data-theme="dark"] {
-  --background: #0D0E10;
-  --foreground: #F2F3F6;
-  --card: #16181E;
-  --muted: #A8B0BD;
-  --line: #272B36;
-  --chip: #20232C;
-  --accent: #8FA5FF;
-  --accent-soft: #1B2347;
-  --on-accent: #0D0E10;
-  --label: #A8B0BD;
-  --good: #6FCF8B;
-  --good-soft: #15251A;
-  --warn: #F0B85A;
-  --warn-soft: #2B2111;
-  --bad: #FF7D88;
-  --bad-soft: #2C1618;
+  --background: #14102A;
+  --foreground: #F5F1FF;
+  --card: #221B45;
+  --muted: #B7AEDB;
+  --line: #3A3166;
+  --chip: #2D2557;
+  --accent: #A68BFF;
+  --accent-soft: #3A2D80;
+  --on-accent: #14102A;
+  --label: #B7AEDB;
+  --good: #3DE0A0;
+  --good-soft: #12372B;
+  --warn: #FFC24B;
+  --warn-soft: #43330F;
+  --bad: #FF7192;
+  --bad-soft: #4A1A2C;
+  --ink: #6B5CC4;
+  --pop: #FF6FA3;
+  --pop-soft: #4A1D3A;
+  --sun: #FFD23F;
+  --shadow-ink: #07051A;
   color-scheme: dark;
-}
-
-@media (min-width: 1024px) {
-:root[data-theme="dark"] {
-  --background: #111312;
-  --foreground: #EDEFEA;
-  --card: #1A1D1B;
-  --muted: #9FB0BC;
-  --line: #2A2F2C;
-  --chip: #212522;
-  --accent: #7EA2FF;
-  --accent-soft: #1C2745;
-  --on-accent: #0D0E10;
-  --label: #9FB0BC;
-  --good: #6FCF8B;
-  --good-soft: #15251A;
-  --warn: #F0B85A;
-  --warn-soft: #2B2111;
-  --bad: #FF7D88;
-  --bad-soft: #2C1618;
-  color-scheme: dark;
-}
 }
 
 @theme inline {
@@ -138,6 +87,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink);
+  --color-pop: var(--pop);
+  --color-pop-soft: var(--pop-soft);
+  --color-sun: var(--sun);
   --color-label: var(--label);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
@@ -190,4 +143,70 @@ body {
   .rise {
     animation: none;
   }
+}
+
+[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button):not(a) {
+  border-width: 2px;
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+[class*="bg-card"][class*="border-line"][class*="rounded-"]:not(input):not(textarea):not(select):not(button):not(a):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+
+a[class*="bg-card"][class*="border-line"][class*="rounded-"] {
+  border-width: 2px;
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+a[class*="bg-card"][class*="border-line"][class*="rounded-"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pop-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pop-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
+.pop-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-ink);
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.wiggle:hover {
+  animation: wiggle 0.4s ease;
+}
+
+.sticker {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sticker:hover {
+  transform: translate(-1px, -1px) rotate(-0.4deg);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
 }

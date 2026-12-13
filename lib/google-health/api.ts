@@ -76,7 +76,7 @@ async function tokenRequest(form: Record<string, string>): Promise<TokenReply> {
 
 export async function connectWithCode(code: string, origin: string, userId: string): Promise<void> {
   const data = await tokenRequest({ code, grant_type: "authorization_code", redirect_uri: callbackUrl(origin) });
-  if (!data.refresh_token) throw new Error("Google didn't send a refresh token. Remove Compound at myaccount.google.com/permissions and connect again.");
+  if (!data.refresh_token) throw new Error("Google didn't send a refresh token. Remove Loop at myaccount.google.com/permissions and connect again.");
   const { error } = await createAdminClient()
     .from("google_health_tokens")
     .upsert({
@@ -95,7 +95,7 @@ export async function accessToken(userId: string): Promise<string> {
   const db = createAdminClient();
   const { data, error } = await db.from("google_health_tokens").select("refresh_token, access_token, expires_at").eq("user_id", userId).maybeSingle();
   if (error) throw new Error(error.message);
-  if (!data) throw new Error("Google Health isn't connected yet. Open /api/google-health/connect while signed in to Compound.");
+  if (!data) throw new Error("Google Health isn't connected yet. Open /api/google-health/connect while signed in to Loop.");
   if (data.access_token && data.expires_at && new Date(data.expires_at).getTime() - Date.now() > 60_000) return data.access_token;
   const fresh = await tokenRequest({ grant_type: "refresh_token", refresh_token: data.refresh_token });
   if (!fresh.access_token) throw new Error("Google didn't return an access token");

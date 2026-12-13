@@ -9,10 +9,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Compound",
+  title: "Loop",
   description: "Small daily wins that compound.",
-  applicationName: "Compound",
-  appleWebApp: { capable: true, title: "Compound", statusBarStyle: "black-translucent" },
+  applicationName: "Loop",
+  appleWebApp: { capable: true, title: "Loop", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
 };
 
@@ -21,8 +21,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E5EAF5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D0E10" },
+    { media: "(prefers-color-scheme: light)", color: "#FFF4D9" },
+    { media: "(prefers-color-scheme: dark)", color: "#14102A" },
   ],
 };
 

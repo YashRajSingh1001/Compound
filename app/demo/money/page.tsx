@@ -1,6 +1,6 @@
 import { Bars, Cols, Grid, Meter, Page, Panel, Stat } from "@/components/k";
 
-export const metadata = { title: "Compound · demo money" };
+export const metadata = { title: "Loop · demo money" };
 
 const CATS: [string, number][] = [
   ["Eating out", 7400],

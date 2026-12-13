@@ -1,14 +1,14 @@
 import Link from "next/link";
 
-export const metadata = { title: "Compound: small daily wins that compound" };
+export const metadata = { title: "Loop: do it, log it, loop it" };
 
 export default function AboutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 py-12 leading-relaxed">
-      <h1 className="font-bold text-5xl tracking-tight">Compound</h1>
-      <p className="text-lg text-muted">Small daily wins that compound.</p>
+      <h1 className="font-bold text-5xl tracking-tight">Loop</h1>
+      <p className="text-lg text-muted">Do it. Log it. Loop it.</p>
       <p>
-        Compound is a personal tracker for goals, study, content, fitness and vocabulary. You talk to Claude about your day, Compound keeps
+        Loop is a personal tracker for goals, study, content, fitness and vocabulary. You talk to Claude about your day, Loop keeps
         the record, and a dashboard shows where you are against your targets.
       </p>
       <p>

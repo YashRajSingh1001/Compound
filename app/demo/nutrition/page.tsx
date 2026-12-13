@@ -1,6 +1,6 @@
 import { Bars, Cols, Grid, Meter, Page, Panel, Stat } from "@/components/k";
 
-export const metadata = { title: "Compound · demo nutrition" };
+export const metadata = { title: "Loop · demo nutrition" };
 
 const MEALS = [
   ["Breakfast", "Oats with banana and whey", 420, 32],

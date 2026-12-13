@@ -60,7 +60,7 @@ export function registerHealthTools(server: McpServer) {
     "sync_health",
     {
       title: "Sync Google Health now",
-      description: "Pull the latest steps, heart rate, sleep, weight and workouts from Google Health into Compound (last 3 days by default, up to 14). Runs from the watch are added to the week's run count. It also runs by itself every night.",
+      description: "Pull the latest steps, heart rate, sleep, weight and workouts from Google Health into Loop (last 3 days by default, up to 14). Runs from the watch are added to the week's run count. It also runs by itself every night.",
       inputSchema: z.object({ days: z.number().int().min(1).max(14).optional() }),
     },
     async (args: { days?: number }) => {

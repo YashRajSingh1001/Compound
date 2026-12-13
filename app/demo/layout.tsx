@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const LINKS = [
@@ -15,8 +16,8 @@ export default function DemoLayout({ children }: LayoutProps<"/demo">) {
     <div className="flex flex-1 flex-col lg:flex-row">
       <aside className="hidden w-[232px] shrink-0 flex-col gap-1 border-r border-line bg-card px-3 py-6 lg:sticky lg:top-0 lg:flex lg:h-dvh">
         <div className="mb-4 flex items-center gap-3 px-2">
-          <span className="flex size-9 items-center justify-center rounded-[11px] bg-foreground text-lg font-bold text-background">C</span>
-          <span className="text-lg font-bold tracking-tight">Compound</span>
+          <LogoMark />
+          <span className="text-lg font-bold tracking-tight">Loop</span>
         </div>
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} className="rounded-[11px] px-3 py-2 text-sm text-muted hover:bg-chip hover:text-foreground">
@@ -34,7 +35,7 @@ export default function DemoLayout({ children }: LayoutProps<"/demo">) {
       </aside>
       <div className="sticky top-0 z-20 border-b border-line bg-card/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-3 overflow-x-auto px-4 py-2.5 text-sm">
-          <span className="font-bold">Compound demo</span>
+          <span className="font-bold">Loop demo</span>
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-full bg-chip px-3 py-1.5 whitespace-nowrap">
               {l.label}

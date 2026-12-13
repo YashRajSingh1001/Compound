@@ -1,40 +1,42 @@
 import { writeFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 
-const ACCENT = "#0D0E10";
-const PAPER = "#F2F3F6";
-
-async function loadFont(): Promise<ArrayBuffer> {
-  const css = await fetch("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700", {
-    headers: { "User-Agent": "Mozilla/4.0" },
-  }).then((r) => r.text());
-  const url = css.match(/src:\s*url\(([^)]+)\)/)?.[1];
-  if (!url) throw new Error("Couldn't find the Plus Jakarta Sans font file");
-  return fetch(url).then((r) => r.arrayBuffer());
-}
-
 function Icon({ size, padding }: { size: number; padding: number }) {
-  const letter = (size - padding * 2) * 0.78;
-  return (
+  const inner = size - padding * 2;
+  const k = inner / 88;
+  const ring = (r: number, w: number, color: string) => (
     <div
       style={{
-        width: size,
-        height: size,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: ACCENT,
+        position: "absolute",
+        width: r * 2 * k,
+        height: r * 2 * k,
+        left: (size - r * 2 * k) / 2,
+        top: (size - r * 2 * k) / 2,
+        borderRadius: 9999,
+        border: `${w * k}px solid ${color}`,
       }}
-    >
-      <div style={{ fontFamily: "Jakarta", fontWeight: 700, fontSize: letter, lineHeight: 1, color: PAPER, marginTop: -letter * 0.06 }}>
-        C
-      </div>
+    />
+  );
+  return (
+    <div style={{ width: size, height: size, display: "flex", position: "relative", background: "#1B1530" }}>
+      {ring(33.5, 7, "#6A3DFF")}
+      {ring(22.5, 7, "#FF4F8B")}
+      <div
+        style={{
+          position: "absolute",
+          width: 16 * k,
+          height: 16 * k,
+          left: (size - 16 * k) / 2,
+          top: (size - 16 * k) / 2,
+          borderRadius: 9999,
+          background: "#FFD23F",
+        }}
+      />
     </div>
   );
 }
 
 async function main() {
-  const font = await loadFont();
   const outputs: { file: string; size: number; padding?: number }[] = [
     { file: "public/icon-192.png", size: 192 },
     { file: "public/icon-512.png", size: 512 },
@@ -43,17 +45,10 @@ async function main() {
     { file: "app/icon.png", size: 64 },
   ];
   for (const { file, size, padding = 0 } of outputs) {
-    const image = new ImageResponse(<Icon size={size} padding={padding} />, {
-      width: size,
-      height: size,
-      fonts: [{ name: "Jakarta", data: font, style: "normal", weight: 700 }],
-    });
+    const image = new ImageResponse(<Icon size={size} padding={padding} />, { width: size, height: size });
     await writeFile(file, Buffer.from(await image.arrayBuffer()));
     console.log(`wrote ${file}`);
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main();

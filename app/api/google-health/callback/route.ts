@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     const result = await syncHealth(userId, todayIST(), 14);
     return page(
       "Connected to Google Health",
-      `<p>Compound can now read your steps, sleep, heart rate, weight and workouts.</p><p>First sync (last 14 days): ${result.ok.length} kinds of data saved, ${result.failed.length} failed, ${result.workouts} workouts, ${result.runs} runs.</p>${result.failed.length ? `<pre style="white-space:pre-wrap;font-size:13px">${escape(result.failed.join("\n"))}</pre><p>Copy this and send it to Claude Code if anything failed.</p>` : ""}`,
+      `<p>Loop can now read your steps, sleep, heart rate, weight and workouts.</p><p>First sync (last 14 days): ${result.ok.length} kinds of data saved, ${result.failed.length} failed, ${result.workouts} workouts, ${result.runs} runs.</p>${result.failed.length ? `<pre style="white-space:pre-wrap;font-size:13px">${escape(result.failed.join("\n"))}</pre><p>Copy this and send it to Claude Code if anything failed.</p>` : ""}`,
     );
   } catch (error) {
     return page("Couldn't connect", `<p>${escape(error instanceof Error ? error.message : String(error))}</p>`, 500);

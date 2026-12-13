@@ -4,7 +4,7 @@ import { getToday } from "@/lib/data";
 import { demoInput } from "@/lib/demo";
 import { buildDay } from "@/lib/snapshot";
 
-export const metadata = { title: "Compound · demo" };
+export const metadata = { title: "Loop · demo" };
 
 export default function DemoTodayPage() {
   return (

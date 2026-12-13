@@ -1,13 +1,13 @@
-export const metadata = { title: "Compound privacy policy" };
+export const metadata = { title: "Loop privacy policy" };
 
 export default function PrivacyPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 py-12 leading-relaxed">
       <h1 className="font-bold text-4xl tracking-tight">Privacy policy</h1>
-      <p className="text-muted">Compound is a personal, single-user tracker. This page says what it does with data.</p>
+      <p className="text-muted">Loop is a personal, single-user tracker. This page says what it does with data.</p>
       <h2 className="text-xl font-semibold">What it reads</h2>
       <p>
-        With the owner&rsquo;s consent, Compound reads the owner&rsquo;s own Google Health data: steps, distance, calories, heart rate, sleep,
+        With the owner&rsquo;s consent, Loop reads the owner&rsquo;s own Google Health data: steps, distance, calories, heart rate, sleep,
         weight and workouts. It also stores what the owner logs by hand or through Claude: goals, study, content, fitness, vocabulary and
         notes.
       </p>
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       </p>
       <h2 className="text-xl font-semibold">Google API data</h2>
       <p>
-        Compound&rsquo;s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy,
+        Loop&rsquo;s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy,
         including the Limited Use requirements.
       </p>
       <h2 className="text-xl font-semibold">Deleting data</h2>

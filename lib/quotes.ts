@@ -1,4 +1,4 @@
-// One line a day on the Today screen. Written for Compound, so no
+// One line a day on the Today screen. Written for Loop, so no
 // attributions to get wrong. The same date always shows the same line.
 
 import { daysBetween } from "./dates";

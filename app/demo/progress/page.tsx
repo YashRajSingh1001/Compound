@@ -4,7 +4,7 @@ import { getToday } from "@/lib/data";
 import { demoInput } from "@/lib/demo";
 import { buildProgress } from "@/lib/progress-data";
 
-export const metadata = { title: "Compound · demo progress" };
+export const metadata = { title: "Loop · demo progress" };
 
 export default function DemoProgressPage() {
   return (

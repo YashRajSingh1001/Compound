@@ -48,7 +48,7 @@ export default function ExportPage() {
         <span className="label">Your data</span>
         <h1 className="font-bold text-3xl tracking-tight lg:text-4xl">Export</h1>
         <p className="max-w-xl text-muted">
-          Everything Compound stores is yours. Download it all as one JSON file, or one table at a time as CSV for Excel or pandas.
+          Everything Loop stores is yours. Download it all as one JSON file, or one table at a time as CSV for Excel or pandas.
         </p>
       </header>
       {/* A file download, not a page: a plain link is right here. */}

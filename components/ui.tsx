@@ -88,6 +88,7 @@ export function ProgressRing({
   size = 64,
   stroke = 5,
   color = "var(--accent)",
+  track = "var(--chip)",
   children,
 }: {
   value: number;
@@ -95,6 +96,7 @@ export function ProgressRing({
   size?: number;
   stroke?: number;
   color?: string;
+  track?: string;
   children?: React.ReactNode;
 }) {
   const r = (size - stroke) / 2;
@@ -103,7 +105,7 @@ export function ProgressRing({
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--chip)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}

@@ -10,7 +10,7 @@ import { PaceBadge, ProgressRing } from "./ui";
 
 const LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 
-const card = "rounded-[20px] border border-line bg-card p-5";
+const card = "rounded-[22px] border border-line bg-card p-5";
 
 function longDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
@@ -29,7 +29,7 @@ export function TodayHeader({ date, showToggle = true }: { date: string; showTog
       <div className="flex shrink-0 items-center gap-2.5">
         <Link
           href="/check-in"
-          className="flex h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold whitespace-nowrap text-on-accent transition active:scale-95 sm:px-5"
+          className="pop-btn flex h-11 items-center rounded-full bg-pop px-4 text-sm font-extrabold whitespace-nowrap text-white sm:px-5"
         >
           <span className="hidden sm:inline">Evening&nbsp;</span>
           <span className="sm:hidden">Check-in</span>
@@ -49,15 +49,15 @@ export function HeroCard({ done, total, left, quote }: { done: number; total: nu
   const pct = total ? Math.round((done / total) * 100) : 0;
   const all = total > 0 && done === total;
   return (
-    <section className={`${card} flex items-center gap-5 lg:gap-6 lg:px-6`}>
-      <ProgressRing value={done} max={total} size={124} stroke={10} color={all ? "var(--good)" : "var(--accent)"}>
+    <section className="sticker flex items-center gap-5 rounded-[26px] bg-accent p-5 text-on-accent lg:gap-6 lg:px-6">
+      <ProgressRing value={done} max={total} size={124} stroke={10} color="var(--sun)" track="rgba(255,255,255,0.28)">
         <span className="flex flex-col items-center leading-none">
           <span className="font-bold text-4xl">{pct}%</span>
-          <span className="label mt-1 !text-[10px]">done</span>
+          <span className="mt-1 text-[10px] font-extrabold tracking-widest uppercase opacity-80">done</span>
         </span>
       </ProgressRing>
       <div className="flex min-w-0 flex-col gap-2.5">
-        <span className="text-sm text-muted">
+        <span className="text-sm font-semibold opacity-90">
           {all
             ? "Every non-negotiable done. Green day."
             : done === 0
@@ -65,10 +65,10 @@ export function HeroCard({ done, total, left, quote }: { done: number; total: nu
               : `${done} of ${total} non-negotiables · ${new Intl.ListFormat("en-GB").format(left)} left`}
         </span>
         <p className="font-bold font-medium text-xl leading-snug lg:text-2xl">
-          <span className="text-accent">&ldquo;</span>
+          <span className="text-sun">&ldquo;</span>
           {quote}
         </p>
-        <span className="label !text-[10px]">Line of the day</span>
+        <span className="text-[10px] font-extrabold tracking-widest uppercase opacity-70">Line of the day</span>
       </div>
     </section>
   );

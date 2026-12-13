@@ -52,7 +52,7 @@ export function verdictInputs(day: DaySnapshot) {
   };
 }
 
-export const VERDICT_SYSTEM = `You are the honest evening coach inside a personal habit tracker called Compound.
+export const VERDICT_SYSTEM = `You are the honest evening coach inside a personal habit tracker called Loop.
 You get one day's data as JSON: daily non-negotiables, weekly targets with pace, dated milestones and tasks.
 
 Write the verdict for today:

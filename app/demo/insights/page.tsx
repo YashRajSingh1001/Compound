@@ -1,6 +1,6 @@
 import { Badge, Bars, Cols, Grid, Heat, Meter, Note, Page, Panel, Stat } from "@/components/k";
 
-export const metadata = { title: "Compound · demo insights" };
+export const metadata = { title: "Loop · demo insights" };
 
 const WEEKLY = [
   { label: "Gym sessions", actual: 3, target: 4, status: "on pace" as const },

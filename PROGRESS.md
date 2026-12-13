@@ -1,4 +1,4 @@
-# Compound progress
+# Loop progress (formerly Compound)
 
 The one file for what is done and what is left. Update it whenever something changes.
 Last updated: 13 Dec 2026 (evening).
@@ -36,13 +36,13 @@ Last updated: 13 Dec 2026 (evening).
 - [ ] (old) Push the latest code and redeploy. (Nutrition and Money show in the artifact only after the push.)
 - [ ] Re-paste the updated text from `docs/claude-project-instructions.md` into the Claude Project.
 - [ ] Answer the watch-workout questions in chat (about 12 waiting).
-- [ ] Pick a name from the list below.
+- [x] Name picked: Loop. Logo: nested loops (violet ring, pink ring, yellow dot on dark).
 - [ ] Look at the site on the phone and in light mode; send screenshots of anything off.
 - [ ] After about 2 weeks of data, open the Usage page and decide when heavy work should run.
 
 ### Needs Claude (build)
 - [ ] Phone and light-mode visual pass on every page, once screenshots arrive.
-- [ ] Rename and add the logo everywhere once the name is chosen.
+- [x] Renamed in the site, login, demo, about, privacy, manifest, icons and tool text. Repo name, connector name in Claude and env var names stay as they are.
 - [ ] Screenshots for the README.
 - [ ] Nutrition: food-photo logging in chat.
 - [ ] Instagram: reel-level numbers, if wanted.
@@ -57,7 +57,7 @@ Last updated: 13 Dec 2026 (evening).
 - [x] Speed: server moved to Mumbai (`bom1`), one fewer sign-in check per page, dashboard queries run in parallel.
 - [ ] Speed check after deploy: open `/api/health` and read `region` and `db_ms`. If `db_ms` is still above about 300, try a different region in `vercel.json` (the Supabase region decides).
 - [x] Demo mode (`/demo`): new sidebar layout, plus Insights, Workout, Nutrition and Money pages with sample data.
-- [x] PWA icon redrawn in the new colours (dark tile, white C). Redo it once a name is chosen.
+- [x] PWA icon redrawn in the new colours (nested loops).
 - [x] Journal importer built: `npm run import:journal -- file.txt` (dry run by default). See `docs/journal-import.md`. Still needs Yash to export the old doc as .txt.
 - [x] Food-photo logging: Claude reads meal photos in chat and calls `log_meal` (rule added to the Project instructions).
 - [ ] First-week check: after tonight's 22:00 IST sync, confirm watch workouts from 13 Dec arrive in the waiting list (Workout page banner or `get_unconfirmed_workouts`) and nothing leaks into counts. Could not be tested yet: no watch workouts exist since 13 Dec.

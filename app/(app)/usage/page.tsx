@@ -23,7 +23,7 @@ async function Usage() {
   ]);
   if (calls.error) {
     return (
-      <Page title="Usage" sub="What Compound costs in Claude tokens">
+      <Page title="Usage" sub="What Loop costs in Claude tokens">
         <Empty>Usage tracking is not set up yet. Run migration 0008_tool_calls.sql.</Empty>
       </Page>
     );
@@ -43,7 +43,7 @@ async function Usage() {
   const avgPct = noted.length ? noted.reduce((s, n) => s + n.value, 0) / noted.length : null;
 
   return (
-    <Page title="Usage" sub="What Compound costs in Claude tokens. Target: under 3% of the day">
+    <Page title="Usage" sub="What Loop costs in Claude tokens. Target: under 3% of the day">
       <Grid>
         <Stat label="Tool results, 14 days" value={`${num(total / 1000)}k`} sub="Approximate tokens" />
         <Stat label="Tool calls, 14 days" value={num(days.reduce((s, d) => s + d.calls, 0))} />
@@ -51,7 +51,7 @@ async function Usage() {
         <Stat label="Average noted" value={avgPct != null ? `${avgPct.toFixed(1)}%` : "—"} badge="target under 3%" tone={avgPct != null && avgPct <= 3 ? "good" : "warn"} />
       </Grid>
       <Cols>
-        <Panel title="Tokens from Compound per day" aside={<Badge tone="neutral">approx</Badge>}>
+        <Panel title="Tokens from Loop per day" aside={<Badge tone="neutral">approx</Badge>}>
           <Bars data={days.map((d) => ({ label: String(Number(d.date.slice(8))), value: d.tokens }))} />
         </Panel>
         <Panel title="Usage you noted each night" aside={<Badge tone="neutral">% of daily Claude use</Badge>}>

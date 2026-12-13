@@ -18,9 +18,9 @@ export function registerUsageTools(server: McpServer) {
   server.registerTool(
     "get_usage_report",
     {
-      title: "Get Compound usage report",
+      title: "Get Loop usage report",
       description:
-        "How much Compound itself costs Yash in Claude tokens: for each recent day, the number of Compound tool calls and the approximate tokens their results added to the chat (about 4 characters per token), the heaviest tools, and the Claude usage percentages he has recorded with record_metric (metric claude.usage_pct). Call this on Sundays and when he asks about usage. Also ask him each night what Settings > Usage shows and save it with record_metric, metric claude.usage_pct.",
+        "How much Loop itself costs Yash in Claude tokens: for each recent day, the number of Loop tool calls and the approximate tokens their results added to the chat (about 4 characters per token), the heaviest tools, and the Claude usage percentages he has recorded with record_metric (metric claude.usage_pct). Call this on Sundays and when he asks about usage. Also ask him each night what Settings > Usage shows and save it with record_metric, metric claude.usage_pct.",
       inputSchema: z.object({ days: z.number().int().min(1).max(60).optional().describe("Default 14") }),
       annotations: { readOnlyHint: true },
     },
@@ -59,7 +59,7 @@ export function registerUsageTools(server: McpServer) {
               "",
               `Total: ${rows.length} calls, ~${total.toLocaleString("en-IN")} tokens from tool results over ${days.length} days.`,
               `Heaviest tools: ${top.join(", ") || "none yet"}.`,
-              "This counts only what Compound's tools returned. The chat's own replies and its re-reading of the conversation are not included, so the usage percentage he notes from Settings > Usage is the real total.",
+              "This counts only what Loop's tools returned. The chat's own replies and its re-reading of the conversation are not included, so the usage percentage he notes from Settings > Usage is the real total.",
             ].join("\n"),
           },
         ],

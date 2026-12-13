@@ -17,7 +17,7 @@ const ITEMS = [
   { ...NAV.todo, sub: "Open to-dos and the finished log" },
   { ...NAV.checkIn, sub: "Log or fix any day" },
   { ...NAV2.review, sub: "Last week: wins, misses, what next" },
-  { ...NAV2.usage, sub: "What Compound costs in Claude tokens" },
+  { ...NAV2.usage, sub: "What Loop costs in Claude tokens" },
   { href: "/export", label: "Export data", icon: "M12 4v11M7 10l5 5 5-5M5 20h14", sub: "Download everything as JSON or CSV" },
 ];
 

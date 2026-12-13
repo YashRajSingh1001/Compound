@@ -2,6 +2,7 @@
 
 import { Suspense, useActionState } from "react";
 import { useSearchParams } from "next/navigation";
+import { LogoMark } from "@/components/Logo";
 import { signIn } from "./actions";
 
 function NextField() {
@@ -15,8 +16,9 @@ export default function LoginPage() {
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-4">
       <div>
         <span className="label">Daily tracker</span>
-        <h1 className="font-bold text-5xl tracking-tight">Compound</h1>
-        <p className="text-muted">Small daily wins that compound.</p>
+        <div className="mb-3"><LogoMark size={56} /></div>
+        <h1 className="font-bold text-5xl tracking-tight">Loop</h1>
+        <p className="text-muted">Do it. Log it. Loop it.</p>
       </div>
       <form action={formAction} className="flex flex-col gap-3">
         <Suspense fallback={null}>

@@ -1,6 +1,6 @@
 import { Badge, Bars, Cols, Grid, Line, Meter, Page, Panel, Stat } from "@/components/k";
 
-export const metadata = { title: "Compound · demo workout" };
+export const metadata = { title: "Loop · demo workout" };
 
 export default function DemoWorkout() {
   return (
