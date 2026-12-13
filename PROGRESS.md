@@ -19,6 +19,9 @@ Last updated: 13 Dec 2026 (evening).
 - Pages: Today, Insights, Summary, Workout, Study, Instagram, Nutrition, Money, Journal, Vocab, Vision, Ideas, Watchlist, To-do.
 - Claude can now log meals, water, weight, spending, income, budgets and investment holdings.
 - Older pages restyled to the same system. Usage page shows what Compound costs in tokens.
+- Chat can now edit and delete workouts, runs and log lines (`update_workout`, `delete_workout`, `update_log_entry`, `delete_log_entry`).
+- Watch workouts live in their own table (`watch_workouts`) and only become real workouts when Yash confirms them, with his own distance and time. Only watch workouts from 13 Dec 2026 on are imported.
+- Workout history cleaned on 13 Dec: only the 5 Dec run (5.04 km, 37:59) and the 11 Dec shoulders and legs session remain.
 - Next.js upgraded 16.4.3 to 16.5.1 (clears 7 security advisories).
 
 **Claude artifact**
@@ -27,7 +30,9 @@ Last updated: 13 Dec 2026 (evening).
 ## Left to do
 
 ### Needs Yash
-- [ ] Push the latest code, run `supabase/migrations/0012_budgets_goal.sql`, redeploy. (Nutrition and Money show in the artifact only after the push.)
+- [ ] Run `supabase/migrations/0013_watch_workouts.sql` in Supabase BEFORE pushing, then push.
+- [ ] (If not done) run `supabase/migrations/0012_budgets_goal.sql`.
+- [ ] (old) Push the latest code and redeploy. (Nutrition and Money show in the artifact only after the push.)
 - [ ] Re-paste the updated text from `docs/claude-project-instructions.md` into the Claude Project.
 - [ ] Answer the watch-workout questions in chat (about 12 waiting).
 - [ ] Pick a name from the list below.
@@ -50,6 +55,7 @@ Last updated: 13 Dec 2026 (evening).
 ### Known limits
 - Strava is dropped (its API now needs a paid subscription).
 - Google Photos is dropped (the library API is restricted).
+- The Claude artifact is no longer updated (Yash chose the Vercel site; the artifact is abandoned to save tokens).
 - The artifact is a single column; the full sidebar layout is only on the website.
 
 ## Rules to keep

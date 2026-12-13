@@ -38,7 +38,7 @@ export function registerHealthTools(server: McpServer) {
       const from = addDays(today, -((args.days ?? 7) - 1));
       const [daily, sessions] = await Promise.all([
         db.from("health_daily").select("*").eq("user_id", userId()).gte("date", from).lte("date", today).order("date", { ascending: false }),
-        db.from("workout_sessions").select("date, kind, focus, duration_min, distance_km, avg_hr, calories").eq("user_id", userId()).eq("source", "fitbit").gte("date", from).order("date", { ascending: false }).limit(20),
+        db.from("watch_workouts").select("date, kind, name, duration_min, distance_km, avg_hr, calories, state").eq("user_id", userId()).gte("date", from).order("date", { ascending: false }).limit(20),
       ]);
       if (daily.error) return text(daily.error.message, true);
       if (sessions.error) return text(sessions.error.message, true);
@@ -49,8 +49,8 @@ export function registerHealthTools(server: McpServer) {
         (r) =>
           `${formatDay(String(r.date))}: steps ${n(r.steps)} · ${r.distance_m === null ? "-" : (Number(r.distance_m) / 1000).toFixed(1)} km · active ${n(r.active_kcal)} kcal · HR ${n(r.hr_avg)} (${n(r.hr_min)}–${n(r.hr_max)}) · sleep ${r.sleep_min === null ? "-" : formatMinutes(Number(r.sleep_min))} · weight ${n(r.weight_kg, 1)} kg`,
       );
-      const work = ((sessions.data ?? []) as { date: string; kind: string; focus: string | null; duration_min: number | null; distance_km: number | null; avg_hr: number | null; calories: number | null }[]).map(
-        (s) => `${formatDay(s.date)}: ${s.focus ?? s.kind} (${s.kind})${s.duration_min ? ` · ${formatMinutes(Number(s.duration_min))}` : ""}${s.distance_km ? ` · ${Number(s.distance_km).toFixed(1)} km` : ""}${s.avg_hr ? ` · avg HR ${s.avg_hr}` : ""}${s.calories ? ` · ${s.calories} kcal` : ""}`,
+      const work = ((sessions.data ?? []) as { date: string; kind: string; name: string | null; duration_min: number | null; distance_km: number | null; avg_hr: number | null; calories: number | null; state: string }[]).map(
+        (s) => `${formatDay(s.date)}: ${s.name ?? s.kind} (${s.kind}, ${s.state === "pending" ? "not yet confirmed by Yash" : s.state})${s.duration_min ? ` · ${formatMinutes(Number(s.duration_min))}` : ""}${s.distance_km ? ` · ${Number(s.distance_km).toFixed(1)} km` : ""}${s.avg_hr ? ` · avg HR ${s.avg_hr}` : ""}${s.calories ? ` · ${s.calories} kcal` : ""}`,
       );
       return text([...lines, "", "Workouts from the watch:", ...(work.length ? work : ["none"])].join("\n"));
     },
@@ -82,30 +82,27 @@ export function registerHealthTools(server: McpServer) {
     {
       title: "Get watch workouts waiting for confirmation",
       description:
-        "Workouts the watch recorded that Yash has not yet said yes or no to (last 14 days, 15 minutes or longer). Nothing from the watch counts toward his gym or run targets until he confirms it. Ask him about each one in a single short line, then call confirm_workout with his answer. Never confirm on his behalf.",
+        "Workouts the watch recorded that Yash has not yet said yes or no to (15 minutes or longer, from 13 Dec 2026 on). Nothing from the watch counts toward his gym or run targets until he confirms it. The watch's distance and pace can be wrong, so ask him to confirm the real numbers for runs. Ask about each in a single short line, then call confirm_workout. Never confirm on his behalf.",
       inputSchema: z.object({}),
       annotations: { readOnlyHint: true },
     },
     async () => {
-      const today = todayIST();
       const { data, error } = await createAdminClient()
-        .from("workout_sessions")
-        .select("id, date, kind, focus, duration_min, distance_km, avg_hr")
+        .from("watch_workouts")
+        .select("id, date, kind, name, duration_min, distance_km, avg_hr")
         .eq("user_id", userId())
-        .eq("source", "fitbit")
-        .is("confirmed", null)
-        .gte("date", addDays(today, -14))
+        .eq("state", "pending")
         .gte("duration_min", 15)
         .order("date", { ascending: false })
         .limit(15);
       if (error) return text(error.message, true);
-      const rows = (data ?? []) as { id: string; date: string; kind: string; focus: string | null; duration_min: number; distance_km: number | null; avg_hr: number | null }[];
+      const rows = (data ?? []) as { id: string; date: string; kind: string; name: string | null; duration_min: number; distance_km: number | null; avg_hr: number | null }[];
       if (!rows.length) return text("Nothing waiting for confirmation.");
       return text(
         rows
           .map(
             (r) =>
-              `- ${formatDay(r.date)}: ${r.focus ?? r.kind} (${r.kind}) · ${formatMinutes(Number(r.duration_min))}${r.distance_km ? ` · ${Number(r.distance_km).toFixed(1)} km · ${paceText(Number(r.duration_min), Number(r.distance_km))}` : ""}${r.avg_hr ? ` · avg HR ${r.avg_hr}` : ""} [id ${r.id}]`,
+              `- ${formatDay(r.date)}: ${r.name ?? r.kind} (${r.kind}) · ${formatMinutes(Number(r.duration_min))}${r.distance_km ? ` · watch says ${Number(r.distance_km).toFixed(1)} km, ${paceText(Number(r.duration_min), Number(r.distance_km))}` : ""}${r.avg_hr ? ` · avg HR ${r.avg_hr}` : ""} [id ${r.id}]`,
           )
           .join("\n"),
       );
@@ -117,38 +114,58 @@ export function registerHealthTools(server: McpServer) {
     {
       title: "Confirm or dismiss a watch workout",
       description:
-        "Record Yash's answer about a watch workout. count_as gym adds it to this week's gym sessions, run adds it to this week's runs, none dismisses it (a walk, a duplicate, not a real session). Only call it after he has answered for that workout.",
-      inputSchema: z.object({ id: z.string().uuid(), count_as: z.enum(["gym", "run", "none"]) }),
+        "Record Yash's answer about a watch workout. count_as gym saves it as a gym session, run saves it as a run, none dismisses it (a walk, a duplicate, not a real session) and it never comes back. For a run, pass distance_km and duration_min if Yash gives different numbers from the watch's. Only call it after he has answered for that workout.",
+      inputSchema: z.object({
+        id: z.string().uuid(),
+        count_as: z.enum(["gym", "run", "none"]),
+        distance_km: z.number().positive().max(200).optional(),
+        duration_min: z.number().positive().max(1440).optional(),
+      }),
     },
-    async (args: { id: string; count_as: "gym" | "run" | "none" }) => {
+    async (args: { id: string; count_as: "gym" | "run" | "none"; distance_km?: number; duration_min?: number }) => {
       const db = createAdminClient();
-      const { data: session, error } = await db
-        .from("workout_sessions")
-        .select("id, date, kind, focus, duration_min, distance_km")
-        .eq("user_id", userId())
-        .eq("id", args.id)
-        .maybeSingle();
+      const { data: w, error } = await db.from("watch_workouts").select("*").eq("user_id", userId()).eq("id", args.id).maybeSingle();
       if (error) return text(error.message, true);
-      if (!session) return text("No workout with that id.", true);
-      const upd = await db.from("workout_sessions").update({ confirmed: args.count_as !== "none" }).eq("id", session.id);
-      if (upd.error) return text(upd.error.message, true);
-      if (args.count_as === "none") return text(`Dismissed: ${formatDay(session.date)} ${session.focus ?? session.kind}.`);
-      const existing = await db.from("log_entries").select("id").eq("user_id", userId()).eq("session_id", session.id).maybeSingle();
-      if (!existing.data) {
-        const minutes = session.duration_min ? Math.round(Number(session.duration_min)) : null;
-        const ins = await db.from("log_entries").insert({
-          user_id: userId(),
-          date: session.date,
-          area: "fitness",
-          kind: args.count_as === "run" ? "run" : "workout",
-          minutes,
-          text: `${args.count_as === "run" ? "Run" : "Gym session"} confirmed from the watch${session.distance_km ? `: ${Number(session.distance_km).toFixed(1)} km` : ""}${minutes ? ` in ${minutes} min` : ""}`,
-          session_id: session.id,
-          source: "fitbit",
-        });
-        if (ins.error) return text(ins.error.message, true);
+      if (!w) return text("No watch workout with that id.", true);
+      if (args.count_as === "none") {
+        const upd = await db.from("watch_workouts").update({ state: "dismissed" }).eq("id", w.id);
+        if (upd.error) return text(upd.error.message, true);
+        return text(`Dismissed: ${formatDay(w.date)} ${w.name ?? w.kind}.`);
       }
-      return text(`Counted: ${formatDay(session.date)} ${session.focus ?? session.kind} as a ${args.count_as === "run" ? "run" : "gym session"}.`);
+      const duration = args.duration_min ?? (w.duration_min ? Number(w.duration_min) : null);
+      const distance = args.distance_km ?? (w.distance_km ? Number(w.distance_km) : null);
+      const isRun = args.count_as === "run";
+      const ses = await db
+        .from("workout_sessions")
+        .upsert(
+          {
+            user_id: userId(),
+            date: w.date,
+            kind: isRun ? "run" : "strength",
+            focus: isRun ? null : w.name,
+            status: "done",
+            source: "fitbit",
+            external_id: w.external_id,
+            duration_min: duration,
+            distance_km: isRun ? distance : null,
+            avg_hr: w.avg_hr,
+            calories: w.calories,
+            finished_at: w.started_at,
+          },
+          { onConflict: "user_id,source,external_id" },
+        )
+        .select("id")
+        .single();
+      if (ses.error) return text(ses.error.message, true);
+      const minutes = duration ? Math.round(duration) : null;
+      const label = isRun ? `Run: ${distance ? `${distance.toFixed(1)} km` : ""}${minutes ? ` in ${minutes} min` : ""}` : `Gym session${minutes ? `: ${minutes} min` : ""}`;
+      const entry = { user_id: userId(), date: w.date, area: "fitness", kind: isRun ? "run" : "workout", minutes, text: label.trim(), session_id: ses.data.id, source: "fitbit" };
+      const existing = await db.from("log_entries").select("id").eq("user_id", userId()).eq("session_id", ses.data.id).maybeSingle();
+      const log = existing.data ? await db.from("log_entries").update(entry).eq("id", existing.data.id) : await db.from("log_entries").insert(entry);
+      if (log.error) return text(log.error.message, true);
+      const upd = await db.from("watch_workouts").update({ state: "counted", session_id: ses.data.id }).eq("id", w.id);
+      if (upd.error) return text(upd.error.message, true);
+      return text(`Counted: ${formatDay(w.date)} as a ${isRun ? "run" : "gym session"}${isRun && distance && duration ? ` (${distance.toFixed(2)} km, ${paceText(duration, distance)})` : ""}.`);
     },
   );
 }

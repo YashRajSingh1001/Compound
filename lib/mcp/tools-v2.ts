@@ -303,14 +303,7 @@ export function registerV2Tools(server: McpServer) {
     async (args: { date?: string }) => {
       const ctx = context();
       const base = summaryText(await dashboardSummary(ctx, args.date ?? ctx.today));
-      const waiting = await ctx.db
-        .from("workout_sessions")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", ctx.userId)
-        .eq("source", "fitbit")
-        .is("confirmed", null)
-        .gte("date", addDays(ctx.today, -14))
-        .gte("duration_min", 15);
+      const waiting = await ctx.db.from("watch_workouts").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId).eq("state", "pending").gte("duration_min", 15);
       const n = waiting.count ?? 0;
       return text(n ? `${base}\n\nWatch workouts waiting for his yes or no: ${n} (call get_unconfirmed_workouts and ask)` : base);
     },
@@ -1111,5 +1104,5 @@ export function registerV2Tools(server: McpServer) {
 
 function entryText(e: LogEntry): string {
   const bits = [e.n !== null ? `n ${num(Number(e.n))}` : "", e.minutes ? formatMinutes(Number(e.minutes)) : "", e.account ? `@${e.account}` : ""].filter(Boolean);
-  return `- [${e.area}/${e.kind}] ${e.text}${bits.length ? ` (${bits.join(", ")})` : ""}`;
+  return `- [${e.area}/${e.kind}] ${e.text}${bits.length ? ` (${bits.join(", ")})` : ""} [id ${e.id}]`;
 }

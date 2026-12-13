@@ -62,6 +62,8 @@ function dayRows(points: Rollup[], pick: (p: Rollup) => DayField): DayRow[] {
   });
 }
 
+export const WATCH_IMPORT_FROM = "2026-12-13";
+
 const kind = (type: string): "run" | "strength" | "mobility" | "cardio" | "other" => {
   const t = type.toUpperCase();
   if (/RUN|JOG|TREADMILL/.test(t)) return "run";
@@ -166,30 +168,25 @@ export async function syncHealth(userId: string, today: string, days = 7): Promi
       if (/WALK/i.test(type) && !(seconds >= 20 * 60)) continue;
       const sessionKind = kind(type);
       const distanceKm = e.metricsSummary?.distanceMillimeters ? e.metricsSummary.distanceMillimeters / 1_000_000 : null;
-      const { data, error } = await db
-        .from("workout_sessions")
-        .upsert(
-          {
-            user_id: userId,
-            date: day,
-            kind: sessionKind,
-            focus: e.displayName ?? type.toLowerCase().replace(/_/g, " "),
-            status: "done",
-            source: "fitbit",
-            external_id: p.name,
-            duration_min: Number.isFinite(seconds) ? Math.round((seconds / 60) * 10) / 10 : null,
-            distance_km: distanceKm,
-            avg_hr: num(e.metricsSummary?.averageHeartRateBeatsPerMinute),
-            calories: e.metricsSummary?.caloriesKcal ? Math.round(e.metricsSummary.caloriesKcal) : null,
-            finished_at: e.interval.endTime ?? null,
-          },
-          { onConflict: "user_id,source,external_id" },
-        )
-        .select("id")
-        .single();
+      if (day < WATCH_IMPORT_FROM) continue;
+      const { error } = await db.from("watch_workouts").upsert(
+        {
+          user_id: userId,
+          external_id: p.name,
+          date: day,
+          kind: sessionKind,
+          name: e.displayName ?? type.toLowerCase().replace(/_/g, " "),
+          duration_min: Number.isFinite(seconds) ? Math.round((seconds / 60) * 10) / 10 : null,
+          distance_km: distanceKm,
+          avg_hr: num(e.metricsSummary?.averageHeartRateBeatsPerMinute),
+          calories: e.metricsSummary?.caloriesKcal ? Math.round(e.metricsSummary.caloriesKcal) : null,
+          started_at: e.interval.startTime,
+        },
+        { onConflict: "user_id,external_id", ignoreDuplicates: true },
+      );
       if (error) throw new Error(error.message);
       result.workouts += 1;
-      if (sessionKind === "run" && data) result.runs += 1;
+      if (sessionKind === "run") result.runs += 1;
     }
   });
 

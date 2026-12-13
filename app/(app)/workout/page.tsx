@@ -17,13 +17,14 @@ export default function WorkoutPage() {
 
 async function Workout() {
   const ctx = await webCtx();
-  const [d, sessionsRes] = await Promise.all([
+  const [d, sessionsRes, waitingRes] = await Promise.all([
     dashboardData(ctx),
     ctx.db.from("workout_sessions").select("*").eq("user_id", ctx.userId).gte("date", addDays(ctx.today, -60)).order("date", { ascending: false }),
+    ctx.db.from("watch_workouts").select("id, date, kind, name, duration_min").eq("user_id", ctx.userId).eq("state", "pending").gte("duration_min", 15).order("date", { ascending: false }),
   ]);
-  const sessions = check(sessionsRes) as (Session & { confirmed: boolean | null })[];
-  const counted = sessions.filter((s) => s.status === "done" && (s.source !== "fitbit" || s.confirmed === true));
-  const waiting = sessions.filter((s) => s.source === "fitbit" && s.confirmed === null && (s.duration_min ?? 0) >= 15);
+  const sessions = check(sessionsRes) as Session[];
+  const counted = sessions.filter((s) => s.status === "done");
+  const waiting = waitingRes.error ? [] : ((waitingRes.data ?? []) as { id: string; date: string; kind: string; name: string | null; duration_min: number | null }[]);
   const gym = counted.filter((s) => s.kind !== "run");
   const runs = counted.filter((s) => s.kind === "run");
   const ids = gym.slice(0, 6).map((s) => s.id);

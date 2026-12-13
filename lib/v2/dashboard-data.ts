@@ -28,14 +28,7 @@ export async function dashboardData(ctx: Ctx) {
     .gte("date", addDays(date, -13))
     .lte("date", date)
     .order("date");
-  const waiting = await ctx.db
-    .from("workout_sessions")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", ctx.userId)
-    .eq("source", "fitbit")
-    .is("confirmed", null)
-    .gte("date", addDays(date, -14))
-    .gte("duration_min", 15);
+  const waiting = await ctx.db.from("watch_workouts").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId).eq("state", "pending").gte("duration_min", 15);
 
   const nutrition = await nutritionData(ctx, 14).catch(() => null);
   const moneyRaw = await moneyData(ctx, 30).catch(() => null);
