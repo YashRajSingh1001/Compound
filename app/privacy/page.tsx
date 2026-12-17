@@ -9,7 +9,8 @@ export default function PrivacyPage() {
       <p>
         With the owner&rsquo;s consent, Loop reads the owner&rsquo;s own Google Health data: steps, distance, calories, heart rate, sleep,
         weight and workouts. It also stores what the owner logs by hand or through Claude: goals, study, content, fitness, vocabulary and
-        notes.
+        notes. With separate consent, Loop can also add the owner&rsquo;s daily journal entries to one Google Doc chosen by the owner. It
+        only writes to that document and does not read any other Google Docs or Drive files.
       </p>
       <h2 className="text-xl font-semibold">How it is used</h2>
       <p>

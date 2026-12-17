@@ -6,6 +6,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { appendJournal, createJournalDoc, docUrl, journalDoc, useDoc } from "../google-docs/api";
 import { loadDay } from "../data";
 import { addDays, formatDay, formatMinutes, isISODate, todayIST } from "../dates";
 import { createAdminClient } from "../supabase/admin";
@@ -159,7 +160,7 @@ export function registerTools(server: McpServer) {
     {
       title: "Add journal entry",
       description:
-        "Save a journal entry for a day (one per day; new text is appended to that day's entry). Also ticks the Journal non-negotiable. Journal text stays in the database and is never sent to any AI.",
+        "Save a journal entry for a day (one per day; new text is appended to that day's entry). Also ticks the Journal non-negotiable, and adds the entry to Yash's Google journal doc when that is connected. Write it in first person as Yash, only from what he told you, 80 to 250 words. Journal text stays in the database and is never sent to any AI model by the site.",
       inputSchema: z.object({ text: z.string().min(1).max(20000), date: dateArg }),
     },
     async (args: { text: string; date?: string }) => {
@@ -178,7 +179,30 @@ export function registerTools(server: McpServer) {
         check(await ctx.db.from("daily_logs").delete().eq("user_id", ctx.userId).eq("target_id", journal.id).eq("log_date", date));
         check(await ctx.db.from("daily_logs").insert({ user_id: ctx.userId, target_id: journal.id, log_date: date, value: 1, source: "chat" }));
       }
-      return text(`${existing ? "Added to" : "Saved"} the journal for ${formatDay(date)}${journal ? " and ticked Journal" : ""}.`);
+      const doc = await appendJournal(ctx.userId, date, args.text, Boolean(existing));
+      const docNote = doc.ok ? ` Also added to the Google doc: ${doc.url}` : ` Google doc not updated: ${doc.reason}`;
+      return text(`${existing ? "Added to" : "Saved"} the journal for ${formatDay(date)}${journal ? " and ticked Journal" : ""}.${docNote}`);
+    },
+  );
+
+  server.registerTool(
+    "set_journal_doc",
+    {
+      title: "Choose the Google journal doc",
+      description:
+        "Pick which Google Doc gets Yash's daily journal entries. Give a Google Docs link to use his own doc, or call with no link to create a new doc called Loop journal. If Google Docs isn't connected yet it returns the one-time connect link for him to open.",
+      inputSchema: z.object({ url: z.string().max(500).optional() }),
+    },
+    async (args: { url?: string }) => {
+      const ctx = context();
+      const info = await journalDoc(ctx.userId);
+      if (!info.connected) return text("Google Docs isn't connected yet. Ask Yash to open https://compound-gray-pi.vercel.app/api/google-docs/connect once while signed in, then try again.");
+      try {
+        const doc = args.url ? await useDoc(ctx.userId, args.url) : await createJournalDoc(ctx.userId);
+        return text(`Journal doc set: ${doc.title}. ${docUrl(doc.id)}`);
+      } catch (error) {
+        return text(`Couldn't set the doc: ${error instanceof Error ? error.message : String(error)}`);
+      }
     },
   );
 

@@ -1,5 +1,6 @@
 import { getPublicOrigin } from "mcp-handler";
-import { connectWithCode, healthFetch, readState } from "@/lib/google-health/api";
+import { connectWithCode, healthFetch, readState, statePurpose } from "@/lib/google-health/api";
+import { connectDocsWithCode, createJournalDoc, docUrl, journalDoc } from "@/lib/google-docs/api";
 import { todayIST } from "@/lib/dates";
 import { syncHealth } from "@/lib/google-health/sync";
 
@@ -19,6 +20,19 @@ export async function GET(request: Request) {
   if (denied) return page("Not connected", `<p>Google said: ${escape(denied)}. Open <a href="${origin}/api/google-health/connect">the connect link</a> to try again.</p>`, 400);
   const code = url.searchParams.get("code");
   if (!userId || !code || userId !== process.env.COMPOUND_USER_ID) return page("Link expired", `<p>Open <a href="${origin}/api/google-health/connect">the connect link</a> again.</p>`, 400);
+  if (statePurpose(url.searchParams.get("state")) === "docs") {
+    try {
+      await connectDocsWithCode(code, origin, userId);
+      const existing = await journalDoc(userId);
+      const doc = existing.docId ? { id: existing.docId, title: existing.title ?? "your doc" } : await createJournalDoc(userId);
+      return page(
+        "Connected to Google Docs",
+        `<p>Loop will now add each day's journal entry to <a href="${docUrl(doc.id)}">${escape(doc.title)}</a>.</p><p>To use a different doc, tell Claude: "use this doc for my journal" and paste its link.</p>`,
+      );
+    } catch (error) {
+      return page("Couldn't connect Google Docs", `<p>${escape(error instanceof Error ? error.message : String(error))}</p>`, 500);
+    }
+  }
   try {
     await connectWithCode(code, origin, userId);
     try {

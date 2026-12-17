@@ -8,7 +8,7 @@ const SCOPES = ["activity_and_fitness.readonly", "health_metrics_and_measurement
 const API = "https://health.googleapis.com/v4";
 const STATE_TTL_MS = 10 * 60 * 1000;
 
-function clientCredentials() {
+export function clientCredentials() {
   const id = process.env.GOOGLE_HEALTH_CLIENT_ID?.trim();
   const secret = process.env.GOOGLE_HEALTH_CLIENT_SECRET?.trim();
   if (!id || !secret) throw new Error("GOOGLE_HEALTH_CLIENT_ID and GOOGLE_HEALTH_CLIENT_SECRET must be set in Vercel");
@@ -23,8 +23,8 @@ function stateKey(): string {
 
 const sign = (body: string) => createHmac("sha256", stateKey()).update(body).digest("base64url");
 
-export function makeState(userId: string): string {
-  const body = Buffer.from(JSON.stringify({ u: userId, exp: Date.now() + STATE_TTL_MS })).toString("base64url");
+export function makeState(userId: string, purpose = "health"): string {
+  const body = Buffer.from(JSON.stringify({ u: userId, p: purpose, exp: Date.now() + STATE_TTL_MS })).toString("base64url");
   return `${body}.${sign(body)}`;
 }
 
@@ -38,6 +38,16 @@ export function readState(state: string | null): string | null {
   try {
     const claims = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { u?: string; exp?: number };
     return claims.u && claims.exp && claims.exp > Date.now() ? claims.u : null;
+  } catch {
+    return null;
+  }
+}
+
+export function statePurpose(state: string | null): string | null {
+  if (!readState(state) || !state) return null;
+  try {
+    const claims = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")) as { p?: string };
+    return claims.p ?? "health";
   } catch {
     return null;
   }
@@ -62,7 +72,7 @@ export function authUrl(origin: string, userId: string): string {
 
 type TokenReply = { access_token?: string; refresh_token?: string; expires_in?: number; scope?: string; error?: string; error_description?: string };
 
-async function tokenRequest(form: Record<string, string>): Promise<TokenReply> {
+export async function tokenRequest(form: Record<string, string>): Promise<TokenReply> {
   const { id, secret } = clientCredentials();
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",

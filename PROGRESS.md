@@ -31,11 +31,9 @@ Last updated: 13 Dec 2026 (evening).
 ## Left to do
 
 ### Needs Yash
-- [ ] Run `supabase/migrations/0013_watch_workouts.sql` in Supabase BEFORE pushing, then push.
-- [ ] (If not done) run `supabase/migrations/0012_budgets_goal.sql`.
-- [ ] (old) Push the latest code and redeploy. (Nutrition and Money show in the artifact only after the push.)
+- [x] Migrations 0013 and 0014 run.
 - [ ] Re-paste the updated text from `docs/claude-project-instructions.md` into the Claude Project.
-- [ ] Answer the watch-workout questions in chat (about 12 waiting).
+- [ ] Confirm new watch workouts in chat as they arrive (the old ones were cleared).
 - [x] Name picked: Loop. Logo: nested loops (violet ring, pink ring, yellow dot on dark).
 - [ ] Look at the site on the phone and in light mode; send screenshots of anything off.
 - [ ] After about 2 weeks of data, open the Usage page and decide when heavy work should run.
@@ -43,8 +41,7 @@ Last updated: 13 Dec 2026 (evening).
 ### Needs Claude (build)
 - [ ] Phone and light-mode visual pass on every page, once screenshots arrive.
 - [x] Renamed in the site, login, demo, about, privacy, manifest, icons and tool text. Repo name, connector name in Claude and env var names stay as they are.
-- [ ] Screenshots for the README.
-- [ ] Nutrition: food-photo logging in chat.
+- [ ] Screenshots for the README (new Loop look).
 - [ ] Instagram: reel-level numbers, if wanted.
 - [ ] Heavy-work schedule, after the usage data.
 
@@ -67,7 +64,7 @@ Last updated: 13 Dec 2026 (evening).
 - [x] Nightly reminder: mentions waiting watch workouts and missing meals.
 - [x] Weekly review page (wins, misses, last week against the week before, next week).
 - [x] Speed: server moved to Mumbai (`bom1`), one fewer sign-in check per page, dashboard queries run in parallel.
-- [ ] Speed check after deploy: open `/api/health` and read `region` and `db_ms`. If `db_ms` is still above about 300, try a different region in `vercel.json` (the Supabase region decides).
+- [ ] Speed: server is in Mumbai; pages load in 0.3 to 3 s. Check the Supabase region (Project Settings, Infrastructure) and match `vercel.json` if it isn't Mumbai.
 - [x] Demo mode (`/demo`): new sidebar layout, plus Insights, Workout, Nutrition and Money pages with sample data.
 - [x] PWA icon redrawn in the new colours (nested loops).
 - [x] Journal importer built: `npm run import:journal -- file.txt` (dry run by default). See `docs/journal-import.md`. Still needs Yash to export the old doc as .txt.
