@@ -228,9 +228,10 @@ export function registerV2Tools(server: McpServer) {
         n: z.number().nonnegative().max(1000).optional().describe("How many: reels posted, videos recorded, pages written"),
         minutes: z.number().nonnegative().max(1440).optional().describe("How long it took"),
         course_id: z.string().max(60).optional().describe("Course id from get_dashboard_summary, when the study was for a course"),
+        format: z.string().max(30).optional().describe("For a posted or recorded reel: face (Yash on camera, shot, edited and posted by him) or pipeline (a screen or setting video with an overlay, like SQL or stats tips). Always ask which if he did not say."),
       }),
     },
-    async (args: { date?: string; area: string; kind: string; text: string; account?: string; n?: number; minutes?: number; course_id?: string }) => {
+    async (args: { date?: string; area: string; kind: string; text: string; account?: string; n?: number; minutes?: number; course_id?: string; format?: string }) => {
       const ctx = context();
       const date = args.date ?? ctx.today;
       if (date > ctx.today) return fail("Can't log a future day.");
@@ -251,6 +252,7 @@ export function registerV2Tools(server: McpServer) {
           text: args.text.trim(),
           course_id: args.course_id ?? null,
           source: "claude",
+          ...(args.format ? { format: args.format.trim().toLowerCase() } : {}),
         }),
       );
       const progress = await weekProgressFor(ctx, date, { area, kind, account });

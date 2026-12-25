@@ -35,4 +35,13 @@ export const NAV2 = {
   instagram: { href: "/instagram", label: "Instagram", icon: "M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM17 7.5h.01" },
 };
 
+export const PLAN_NAV = {
+  week: { href: "/plan/week", label: "This week", icon: "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4" },
+  month: { href: "/plan/month", label: "This month", icon: "M4 5h16v15H4zM4 9h16M8 13h2M12 13h2M16 13h2M8 16h2M12 16h2" },
+  plan: { href: "/plan", label: "Plan", icon: "M12 3v4M12 17v4M3 12h4M17 12h4M12 7a5 5 0 100 10 5 5 0 000-10z" },
+  review: { href: "/plan/review", label: "Month review", icon: "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" },
+  numbers: { href: "/plan/numbers", label: "Numbers", icon: "M4 19h16M7 16v-5M12 16V8M17 16v-8" },
+  years: { href: "/plan/years", label: "Years", icon: "M5 4h14v4H5zM5 10h14v10H5zM9 14h6" },
+};
+
 export const checkInHref = (date: string, today: string) => (date === today ? "/check-in" : `/check-in?date=${date}`);

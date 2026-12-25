@@ -59,7 +59,7 @@ export async function entriesBetween({ db, userId }: Ctx, from: string, to: stri
   return check(
     await db
       .from("log_entries")
-      .select("id, date, area, kind, account, n, minutes, text, course_id, session_id, source")
+      .select("*")
       .eq("user_id", userId)
       .gte("date", from)
       .lte("date", to)

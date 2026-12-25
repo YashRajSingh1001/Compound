@@ -20,6 +20,7 @@ export type LogEntry = {
   course_id: string | null;
   session_id: string | null;
   source: string;
+  format?: string | null;
 };
 
 export type Checkin = { date: string; rating: Rating; verdict: string | null; summary: string | null };

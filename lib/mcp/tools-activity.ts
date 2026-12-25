@@ -92,10 +92,10 @@ export function registerActivityTools(server: McpServer) {
     "update_log_entry",
     {
       title: "Edit a log line",
-      description: "Fix one saved log line (a reel posted, a study block, a note...): its text, date, minutes, count or account. Use the [id ...] shown by get_day or list_log.",
-      inputSchema: z.object({ id: z.string().uuid(), text: z.string().max(300).optional(), date: isoDate.optional(), minutes: z.number().min(0).max(1440).optional(), n: z.number().min(0).optional(), account: z.string().max(60).optional() }),
+      description: "Fix one saved log line (a reel posted, a study block, a note...): its text, date, minutes, count account or reel format (face or pipeline). Use the [id ...] shown by get_day or list_log.",
+      inputSchema: z.object({ id: z.string().uuid(), text: z.string().max(300).optional(), date: isoDate.optional(), minutes: z.number().min(0).max(1440).optional(), n: z.number().min(0).optional(), account: z.string().max(60).optional(), format: z.string().max(30).optional() }),
     },
-    async (args: { id: string; text?: string; date?: string; minutes?: number; n?: number; account?: string }) => {
+    async (args: { id: string; text?: string; date?: string; minutes?: number; n?: number; account?: string; format?: string }) => {
       const { id, ...patch } = args;
       const res = await createAdminClient().from("log_entries").update(patch).eq("user_id", uid()).eq("id", id).select("date, text").maybeSingle();
       if (res.error) return text(res.error.message, true);

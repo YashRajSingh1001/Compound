@@ -6,6 +6,7 @@ import { registerUsageTools } from "@/lib/mcp/tools-usage";
 import { registerNutritionTools } from "@/lib/mcp/tools-nutrition";
 import { registerActivityTools } from "@/lib/mcp/tools-activity";
 import { registerMoneyTools } from "@/lib/mcp/tools-money";
+import { registerPlanTools } from "@/lib/mcp/tools-plan";
 import { registerVocabTools } from "@/lib/mcp/tools-vocab";
 import { trackUsage } from "@/lib/mcp/usage";
 import { verifyAccessToken } from "@/lib/oauth/verify";
@@ -23,6 +24,7 @@ const handler = createMcpHandler(
     registerNutritionTools(tracked as unknown as Parameters<typeof registerNutritionTools>[0]);
     registerActivityTools(tracked as unknown as Parameters<typeof registerActivityTools>[0]);
     registerMoneyTools(tracked as unknown as Parameters<typeof registerMoneyTools>[0]);
+    registerPlanTools(tracked as unknown as Parameters<typeof registerPlanTools>[0]);
   },
   { serverInfo: { name: "compound", version: "2.1.0" } },
 );

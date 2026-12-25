@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "icons": "tsx scripts/make-icons.tsx",
     "seed:v2": "node --env-file=.env.local --import tsx scripts/seed-v2.ts",
-    "import:journal": "node --env-file=.env.local --import tsx scripts/import-journal.ts"
+    "import:journal": "node --env-file=.env.local --import tsx scripts/import-journal.ts",
+    "backup": "node --env-file=.env.local scripts/backup.mjs",
+    "seed:plan": "node --env-file=.env.local scripts/seed-plan.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",

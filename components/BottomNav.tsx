@@ -3,17 +3,23 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
 import { usePathname } from "next/navigation";
-import { NAV, NAV2 } from "@/lib/nav";
+import { NAV, NAV2, PLAN_NAV } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
 
 const GROUPS = [
   { title: null, items: [NAV.today, NAV2.insights, NAV2.summary, NAV2.review] },
+  { title: "Plan", items: [PLAN_NAV.week, PLAN_NAV.month, PLAN_NAV.plan, PLAN_NAV.review, PLAN_NAV.numbers, PLAN_NAV.years] },
   { title: "Track", items: [NAV2.workout, NAV2.nutrition, NAV2.money, NAV2.study, NAV2.instagram] },
   { title: "Notes", items: [NAV.journal, NAV.vocab, NAV.vision, NAV.ideas, NAV.watchlist, NAV.todo, NAV.checkIn, NAV2.usage] },
 ];
-const TABS = [NAV.today, NAV2.insights, NAV2.summary, NAV2.workout, NAV.more];
+const TABS = [NAV.today, PLAN_NAV.week, NAV2.insights, NAV2.workout, NAV.more];
 const UNDER_MORE = [
   "/more",
+  PLAN_NAV.month.href,
+  PLAN_NAV.plan.href,
+  PLAN_NAV.review.href,
+  PLAN_NAV.numbers.href,
+  PLAN_NAV.years.href,
   NAV2.nutrition.href,
   NAV2.money.href,
   NAV2.study.href,

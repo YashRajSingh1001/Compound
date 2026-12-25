@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { NavIcon } from "@/components/BottomNav";
-import { NAV, NAV2 } from "@/lib/nav";
+import { NAV, NAV2, PLAN_NAV } from "@/lib/nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { signOut } from "@/app/login/actions";
 
 const ITEMS = [
+  { ...PLAN_NAV.month, sub: "Score, stake and what counts" },
+  { ...PLAN_NAV.plan, sub: "The year: goal, pillars and sprints" },
+  { ...PLAN_NAV.review, sub: "Month-end review with Claude" },
+  { ...PLAN_NAV.numbers, sub: "Followers, money, lifts over time" },
+  { ...PLAN_NAV.years, sub: "Every year, what was achieved" },
   { ...NAV2.nutrition, sub: "Meals, macros and water" },
   { ...NAV2.money, sub: "Spending, income and investments" },
   { ...NAV2.study, sub: "Courses, study time and targets" },
