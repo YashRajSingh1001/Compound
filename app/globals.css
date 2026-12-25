@@ -1,79 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8F4EA;
-  --foreground: #1B1530;
+  --background: #F6F3EC;
+  --foreground: #1B1B1A;
   --card: #FFFFFF;
-  --muted: #5B5470;
-  --line: #E7E0CF;
-  --chip: #F1EBDA;
-  --accent: #6A3DFF;
-  --accent-soft: #E7DEFF;
-  --on-accent: #FFFFFF;
-  --label: #5B5470;
-  --good: #067A55;
-  --good-soft: #C9F5E0;
-  --warn: #B45309;
-  --warn-soft: #FFE19A;
-  --bad: #D01440;
-  --bad-soft: #FFD0DA;
-  --ink: #1B1530;
-  --pop: #FF4F8B;
-  --pop-soft: #FFD6E6;
-  --sun: #FFD23F;
-  --shadow-ink: #1B1530;
+  --muted: #5A574F;
+  --line: #D9D4C7;
+  --chip: #E8E4D8;
+  --accent: #1B1B1A;
+  --accent-soft: #E8E4D8;
+  --on-accent: #F6F3EC;
+  --label: #5A574F;
+  --good: #1F7A4D;
+  --good-soft: #DCEFE3;
+  --warn: #B7791F;
+  --warn-soft: #F8E9C8;
+  --bad: #9B2C2C;
+  --bad-soft: #F6DADA;
+  --ink: #1B1B1A;
+  --pop: #B7791F;
+  --pop-soft: #F8E9C8;
+  --sun: #E8B84A;
+  --shadow-ink: #1B1B1A;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
-  --background: #14102A;
-  --foreground: #F5F1FF;
-  --card: #221B45;
-  --muted: #B7AEDB;
-  --line: #3A3166;
-  --chip: #2D2557;
-  --accent: #A68BFF;
-  --accent-soft: #3A2D80;
-  --on-accent: #14102A;
-  --label: #B7AEDB;
-  --good: #3DE0A0;
-  --good-soft: #12372B;
-  --warn: #FFC24B;
-  --warn-soft: #43330F;
-  --bad: #FF7192;
-  --bad-soft: #4A1A2C;
-  --ink: #6B5CC4;
-  --pop: #FF6FA3;
-  --pop-soft: #4A1D3A;
-  --sun: #FFD23F;
-  --shadow-ink: #07051A;
+  --background: #1B1B1A;
+  --foreground: #F6F3EC;
+  --card: #262624;
+  --muted: #C9C4B8;
+  --line: #3A3935;
+  --chip: #2F2E2B;
+  --accent: #E8B84A;
+  --accent-soft: #3A3320;
+  --on-accent: #1B1B1A;
+  --label: #C9C4B8;
+  --good: #4FC08A;
+  --good-soft: #16301F;
+  --warn: #E8B84A;
+  --warn-soft: #3A3320;
+  --bad: #F08080;
+  --bad-soft: #3F2020;
+  --ink: #0D0D0C;
+  --pop: #E8B84A;
+  --pop-soft: #3A3320;
+  --sun: #E8B84A;
+  --shadow-ink: #000000;
   color-scheme: dark;
 }
 }
 
 :root[data-theme="dark"] {
-  --background: #14102A;
-  --foreground: #F5F1FF;
-  --card: #221B45;
-  --muted: #B7AEDB;
-  --line: #3A3166;
-  --chip: #2D2557;
-  --accent: #A68BFF;
-  --accent-soft: #3A2D80;
-  --on-accent: #14102A;
-  --label: #B7AEDB;
-  --good: #3DE0A0;
-  --good-soft: #12372B;
-  --warn: #FFC24B;
-  --warn-soft: #43330F;
-  --bad: #FF7192;
-  --bad-soft: #4A1A2C;
-  --ink: #6B5CC4;
-  --pop: #FF6FA3;
-  --pop-soft: #4A1D3A;
-  --sun: #FFD23F;
-  --shadow-ink: #07051A;
+  --background: #1B1B1A;
+  --foreground: #F6F3EC;
+  --card: #262624;
+  --muted: #C9C4B8;
+  --line: #3A3935;
+  --chip: #2F2E2B;
+  --accent: #E8B84A;
+  --accent-soft: #3A3320;
+  --on-accent: #1B1B1A;
+  --label: #C9C4B8;
+  --good: #4FC08A;
+  --good-soft: #16301F;
+  --warn: #E8B84A;
+  --warn-soft: #3A3320;
+  --bad: #F08080;
+  --bad-soft: #3F2020;
+  --ink: #0D0D0C;
+  --pop: #E8B84A;
+  --pop-soft: #3A3320;
+  --sun: #E8B84A;
+  --shadow-ink: #000000;
   color-scheme: dark;
 }
 
@@ -161,6 +161,11 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.bg-pop {
+  background: #E8B84A;
+  color: #1B1B1A;
+}
+
 .pop-btn {
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -197,7 +202,7 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 16, 42, 0.15) 0%, rgba(20, 16, 42, 0.75) 100%);
+  background: linear-gradient(180deg, rgba(27, 27, 26, 0.2) 0%, rgba(27, 27, 26, 0.78) 100%);
 }
 
 .photo > * {

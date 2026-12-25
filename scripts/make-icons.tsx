@@ -18,9 +18,9 @@ function Icon({ size, padding }: { size: number; padding: number }) {
     />
   );
   return (
-    <div style={{ width: size, height: size, display: "flex", position: "relative", background: "#1B1530" }}>
-      {ring(33.5, 7, "#6A3DFF")}
-      {ring(22.5, 7, "#FF4F8B")}
+    <div style={{ width: size, height: size, display: "flex", position: "relative", background: "#1B1B1A" }}>
+      {ring(33.5, 7, "#E8B84A")}
+      {ring(22.5, 7, "#F6F3EC")}
       <div
         style={{
           position: "absolute",
@@ -29,7 +29,7 @@ function Icon({ size, padding }: { size: number; padding: number }) {
           left: (size - 16 * k) / 2,
           top: (size - 16 * k) / 2,
           borderRadius: 9999,
-          background: "#FFD23F",
+          background: "#E8B84A",
         }}
       />
     </div>

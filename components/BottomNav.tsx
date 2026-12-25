@@ -41,7 +41,7 @@ export function NavIcon({ d, className = "size-[22px]" }: { d: string; className
 export function SideRail({ footer, date }: { footer?: React.ReactNode; date?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-[224px] shrink-0 flex-col gap-1 overflow-y-auto bg-[#1B1530] px-3.5 py-7 text-[#F5F1FF] lg:flex">
+    <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-[224px] shrink-0 flex-col gap-1 overflow-y-auto bg-[#1B1B1A] px-3.5 py-7 text-[#F5F1FF] lg:flex">
       <Link href="/" className="mb-4 flex items-center gap-3 px-2.5">
         <LogoMark />
         <span>
@@ -59,7 +59,7 @@ export function SideRail({ footer, date }: { footer?: React.ReactNode; date?: st
                 key={link.href}
                 href={link.href}
                 className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] transition ${
-                  active ? "bg-[#F8F4EA] font-bold text-[#1B1530]" : "font-medium text-white/75 hover:bg-white/10 hover:text-white"
+                  active ? "bg-[#F6F3EC] font-bold text-[#1B1B1A]" : "font-medium text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <NavIcon d={link.icon} className="size-[18px]" />

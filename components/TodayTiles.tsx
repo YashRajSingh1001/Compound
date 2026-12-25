@@ -2,10 +2,10 @@ import type { Habit } from "@/lib/v2/streaks";
 import { formatMinutes } from "@/lib/dates";
 
 const STYLE: Record<string, string> = {
-  study: "bg-accent text-on-accent",
+  study: "bg-[#2B6CB0] text-white",
   gym: "bg-good text-white",
-  runs: "bg-pop text-white",
-  vocab: "bg-sun text-[#1B1530]",
+  runs: "bg-[#0E6B6B] text-white",
+  vocab: "bg-[#6B46C1] text-white",
   journal: "border border-line bg-card text-foreground",
   checkin: "border border-line bg-card text-foreground",
 };

@@ -9,7 +9,7 @@ export function TierCards({ v2, dueTomorrow }: { v2: TodayV2; dueTomorrow: strin
   const next = v2.nextDeadline;
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-[18px] bg-[#1B1530] p-4 text-[#F5F1FF]">
+      <div className="rounded-[18px] bg-[#1B1B1A] p-4 text-[#F5F1FF]">
         <div className="text-[11px] font-semibold tracking-[0.08em] text-white/60 uppercase">Tier 1: protect</div>
         {study && (
           <>

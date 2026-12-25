@@ -5,13 +5,13 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Loop",
     short_name: "Loop",
-    description: "Small daily wins that compound.",
+    description: "Do it. Log it. Loop it.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#14102A",
-    theme_color: "#14102A",
+    background_color: "#1B1B1A",
+    theme_color: "#1B1B1A",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

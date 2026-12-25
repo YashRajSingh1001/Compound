@@ -48,7 +48,7 @@ function Card({ title, days, pct }: { title: string; days: number; pct: number |
 
 function Check() {
   return (
-    <Link href="/check-in" className="block rounded-[12px] bg-sun py-3 text-center text-[15px] font-bold text-[#1B1530] transition hover:brightness-95">
+    <Link href="/check-in" className="block rounded-[12px] bg-sun py-3 text-center text-[15px] font-bold text-[#1B1B1A] transition hover:brightness-95">
       Night check-in
     </Link>
   );
