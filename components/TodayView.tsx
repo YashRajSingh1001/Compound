@@ -3,9 +3,11 @@ import { signOut } from "@/app/login/actions";
 import type { DaySnapshot } from "@/lib/snapshot";
 import type { VisionCardData } from "@/lib/vision";
 import { lineOfTheDay } from "@/lib/quotes";
+import { addDays } from "@/lib/dates";
 import type { TodayV2 } from "@/lib/v2/streaks";
 import { GymPlan } from "./GymPlan";
-import { HabitTiles } from "./HabitTiles";
+import { TierCards } from "./TierCards";
+import { TodayTiles } from "./TodayTiles";
 import { TaskList } from "./TaskList";
 import { Wins } from "./Wins";
 import { CountdownHero, TodayHeader, WeekStrip } from "./TodayHeader";
@@ -24,14 +26,14 @@ export function TodayView({
   demo?: boolean;
   vision?: VisionCardData | null;
 }) {
-  const daily = v2.habits.filter((h) => h.cadence === "daily");
   const doneNow = v2.habits.filter((h) => h.doneToday || (h.cadence === "weekly" && h.met));
   const left = v2.habits.filter((h) => !(h.doneToday || (h.cadence === "weekly" && h.met))).map((h) => h.label);
   const next = v2.nextDeadline;
   const headline = next ? `${next.title} ${next.daysLeft === 0 ? "is today" : `in ${next.daysLeft} ${next.daysLeft === 1 ? "day" : "days"}`}` : "Small days, stacked up";
   const heroSub = next ? "Next deadline" : lineOfTheDay(day.date);
   const openTasks = day.tasks.filter((t) => t.status !== "done").length;
-  const best = Math.max(0, ...daily.map((h) => h.current));
+  const tomorrow = addDays(day.date, 1);
+  const dueTomorrow = day.tasks.filter((t) => t.status !== "done" && t.due_date === tomorrow).map((t) => t.title);
 
   return (
     <>
@@ -39,20 +41,13 @@ export function TodayView({
       <WeekStrip week={v2.week} today={day.date} linkable={!demo} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-12">
+        <div className="flex flex-col gap-4 lg:col-span-8">
           <CountdownHero headline={headline} sub={heroSub} done={doneNow.length} total={v2.habits.length} left={left} />
-        </div>
-
-        <div className="lg:col-span-12">
+          <TodayTiles habits={v2.habits} />
           <Wins wins={v2.wins} />
         </div>
-
-        <div className="lg:col-span-12">
-          <div className="mb-2 flex items-baseline justify-between">
-            <span className="label">Your streaks</span>
-            {best > 0 && <span className="text-xs text-muted">Longest daily run right now: {best}</span>}
-          </div>
-          <HabitTiles habits={v2.habits} />
+        <div className="lg:col-span-4">
+          <TierCards v2={v2} dueTomorrow={dueTomorrow} />
         </div>
 
         {v2.plan.length > 0 && (

@@ -38,25 +38,28 @@ export function NavIcon({ d, className = "size-[22px]" }: { d: string; className
   );
 }
 
-export function SideRail() {
+export function SideRail({ footer, date }: { footer?: React.ReactNode; date?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-line bg-card px-3 py-6 lg:flex">
-      <Link href="/" className="mb-4 flex items-center gap-3 px-2">
+    <nav aria-label="Main" className="sticky top-0 hidden h-dvh w-[224px] shrink-0 flex-col gap-1 overflow-y-auto bg-[#1B1530] px-3.5 py-7 text-[#F5F1FF] lg:flex">
+      <Link href="/" className="mb-4 flex items-center gap-3 px-2.5">
         <LogoMark />
-        <span className="text-lg font-bold tracking-tight">Loop</span>
+        <span>
+          <span className="block text-[22px] leading-none font-extrabold tracking-tight">Loop</span>
+          {date && <span className="mt-1 block text-xs text-white/60">{date}</span>}
+        </span>
       </Link>
       {GROUPS.map((group, i) => (
         <div key={i} className="flex flex-col gap-0.5">
-          {group.title && <div className="px-3 pt-5 pb-1.5 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">{group.title}</div>}
+          {group.title && <div className="px-3 pt-5 pb-1.5 text-[11px] font-semibold tracking-[0.08em] text-white/45 uppercase">{group.title}</div>}
           {group.items.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-3 rounded-[11px] px-3 py-2 text-sm transition ${
-                  active ? "bg-accent-soft font-bold text-accent" : "font-medium text-muted hover:bg-chip hover:text-foreground"
+                className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] transition ${
+                  active ? "bg-[#F8F4EA] font-bold text-[#1B1530]" : "font-medium text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <NavIcon d={link.icon} className="size-[18px]" />
@@ -67,8 +70,9 @@ export function SideRail() {
         </div>
       ))}
       <div className="flex-1" />
+      {footer && <div className="pt-4">{footer}</div>}
       <div className="flex items-center justify-between px-2 pt-4">
-        <span className="text-xs text-muted">Light or dark</span>
+        <span className="text-xs text-white/55">Light or dark</span>
         <ThemeToggle />
       </div>
     </nav>
