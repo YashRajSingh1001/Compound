@@ -196,7 +196,7 @@ export function registerTools(server: McpServer) {
     async (args: { url?: string }) => {
       const ctx = context();
       const info = await journalDoc(ctx.userId);
-      if (!info.connected) return text("Google Docs isn't connected yet. Ask Yash to open https://compound-gray-pi.vercel.app/api/google-docs/connect once while signed in, then try again.");
+      if (!info.connected) return text("Google Docs isn't connected yet. Ask Yash to open https://loop-ecosystem.vercel.app/api/google-docs/connect once while signed in, then try again.");
       try {
         const doc = args.url ? await useDoc(ctx.userId, args.url) : await createJournalDoc(ctx.userId);
         return text(`Journal doc set: ${doc.title}. ${docUrl(doc.id)}`);

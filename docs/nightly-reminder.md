@@ -33,7 +33,7 @@ select cron.schedule(
   '15 17 * * *',
   $$
   select net.http_post(
-    url := 'https://compound-gray-pi.vercel.app/api/cron/nightly-checkin',
+    url := 'https://loop-ecosystem.vercel.app/api/cron/nightly-checkin',
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', 'PASTE_CRON_SECRET'),
     body := '{}'::jsonb
   );
@@ -48,7 +48,7 @@ select cron.schedule(
 Test it without waiting for 22:45. This only shows what would be sent:
 
 ```bash
-curl -H "x-cron-secret: YOUR_CRON_SECRET" "https://compound-gray-pi.vercel.app/api/cron/nightly-checkin?dry"
+curl -H "x-cron-secret: YOUR_CRON_SECRET" "https://loop-ecosystem.vercel.app/api/cron/nightly-checkin?dry"
 ```
 
 Leave off `?dry` to send a real push now.

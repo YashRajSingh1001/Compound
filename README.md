@@ -2,7 +2,7 @@
 
 **Small daily wins that compound.** A personal tracker I open every evening on my phone to log my day. It tells me honestly where I'm on pace and where I'm behind, adapts my targets to what I actually do, and lets me log by chatting with Claude.
 
-**[Live demo with sample data →](https://compound-gray-pi.vercel.app/demo)** · Next.js 16 · Supabase · Groq · MCP · installable PWA
+**[Live demo with sample data →](https://loop-ecosystem.vercel.app/demo)** · Next.js 16 · Supabase · Groq · MCP · installable PWA
 
 ![Today screen, dark mode](docs/screenshots/today-dark.jpg)
 
